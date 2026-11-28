@@ -614,10 +614,10 @@ if SENTRY_DSN:
         logger.warning("Sentry non initialisé: %s", sentry_exc)
 
 # Turnstile CAPTCHA
-TURNSTILE_SITE_KEY = os.getenv("TURNSTILE_SITE_KEY", "").strip()
-TURNSTILE_SECRET_KEY = os.getenv("TURNSTILE_SECRET_KEY", "").strip()
+TURNSTILE_SITE_KEY = config("TURNSTILE_SITE_KEY", default="").strip()
+TURNSTILE_SECRET_KEY = config("TURNSTILE_SECRET_KEY", default="").strip()
 TURNSTILE_VERIFY_URL = (
-    os.getenv("TURNSTILE_VERIFY_URL", "").strip()
+    config("TURNSTILE_VERIFY_URL", default="").strip()
     or "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 )
 

@@ -32,13 +32,13 @@
             <div class="input-field col s12 m6 l4"><select id="type_alert" name="type_alert">
                 <option value="" {% if not request.GET.type_alert %}selected{% endif %}>{% trans "Tous les types d'alerte" %}</option>
                  {% for t in loss_alert_types %}
-                <option value="{{ t.name }}" {% if request.GET.type_alert == t.name %}selected{% endif %} >{{ t.name }}
+                <option value="{{ t.name }}" {% if request.GET.type_alert == t.name %}selected{% endif %} >{% trans t.name %}
                 </option>
                 {% endfor %} </select><label for="type_alert">{% trans "Type d'alerte" %}</label></div>
             <div class="input-field col s12 m6 l4"><select id="status" name="status">
                 <option value="" {% if not request.GET.status %}selected{% endif %}>{% trans "Tous les statuts" %}</option>
                 {% for s in loss_alert_statuses %}
-                <option value="{{ s.name }}" {% if request.GET.status == s.name %}selected{% endif %} >{{ s.name }}
+                <option value="{{ s.name }}" {% if request.GET.status == s.name %}selected{% endif %} >{% trans s.name %}
                 </option>
                 {% endfor %} </select><label for="status">{% trans "Statut" %}</label></div>
             <div class="input-field col s12 m6 l4"><input id="name" type="text" name="name"
@@ -75,18 +75,68 @@
 
 {% block extrajs %}
 <script>
+    const alertLocale = document.documentElement.lang === 'en' ? 'en-US' : 'fr-FR';
+    const alertMonths = Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat(alertLocale, { month: 'long' }).format(new Date(2024, month, 1)));
+    const alertMonthsShort = Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat(alertLocale, { month: 'short' }).format(new Date(2024, month, 1)));
+    const alertWeekdays = Array.from({ length: 7 }, (_, day) => new Date(2024, 5, 2 + day));
+    window.lossAlertI18n = {
+        statuses: {
+            'En attente': "{% trans 'En attente'|escapejs %}",
+            'En cours': "{% trans 'En cours'|escapejs %}",
+            'Trouvé': "{% trans 'Trouvé'|escapejs %}",
+            'Retrouvé': "{% trans 'Retrouvé'|escapejs %}",
+            'Résolu': "{% trans 'Résolu'|escapejs %}",
+            'Clos': "{% trans 'Clos'|escapejs %}"
+        },
+        types: {
+            'Personne disparue': "{% trans 'Personne disparue'|escapejs %}",
+            'Enfant disparu': "{% trans 'Enfant disparu'|escapejs %}",
+            'Document perdu': "{% trans 'Document perdu'|escapejs %}",
+            'Téléphone perdu': "{% trans 'Téléphone perdu'|escapejs %}",
+            'Véhicule disparu': "{% trans 'Véhicule disparu'|escapejs %}",
+            'Objet précieux perdu': "{% trans 'Objet précieux perdu'|escapejs %}",
+            'Autre perte': "{% trans 'Autre perte'|escapejs %}"
+        },
+        pending: "{% trans 'En attente'|escapejs %}",
+        alert: "{% trans 'Alerte'|escapejs %}",
+        lossAlert: "{% trans 'Alerte de perte'|escapejs %}",
+        noDetails: "{% trans 'Signalement en attente de détails complémentaires.'|escapejs %}",
+        unknownPlace: "{% trans 'Lieu non précisé'|escapejs %}",
+        unknownDate: "{% trans 'Date inconnue'|escapejs %}",
+        unknownTime: "{% trans 'Heure non précisée'|escapejs %}",
+        call: "{% trans 'Appeler'|escapejs %}",
+        close: "{% trans 'Clôturer'|escapejs %}",
+        closeConfirm: "{% trans 'Voulez-vous vraiment clôturer cette alerte ?'|escapejs %}",
+        see: "{% trans 'Voir'|escapejs %}",
+        viewAlert: "{% trans 'Voir l’alerte'|escapejs %}",
+        share: "{% trans 'Alerte de perte'|escapejs %}",
+        foundSingular: "{% trans 'alerte trouvée'|escapejs %}",
+        foundPlural: "{% trans 'alertes trouvées'|escapejs %}",
+        emptyTitle: "{% trans 'Aucune alerte à afficher'|escapejs %}",
+        emptyHint: "{% trans 'Essayez de modifier vos filtres ou revenez plus tard.'|escapejs %}",
+        previous: "{% trans 'Précédent'|escapejs %}",
+        page: "{% trans 'Page'|escapejs %}",
+        of: "{% trans 'sur'|escapejs %}",
+        next: "{% trans 'Suivant'|escapejs %}",
+        errorTitle: "{% trans 'Erreur lors du chargement des alertes'|escapejs %}",
+        connectionError: "{% trans 'Vérifiez votre connexion internet et réessayez.'|escapejs %}",
+        retry: "{% trans 'Réessayer'|escapejs %}",
+        closedSuccess: "{% trans 'Alerte clôturée avec succès.'|escapejs %}",
+        closeError: "{% trans 'Erreur lors de la clôture.'|escapejs %}",
+        closeForbidden: "{% trans 'Vous n’êtes pas autorisé à clôturer cette alerte.'|escapejs %}"
+    };
     document.addEventListener('DOMContentLoaded', function () {
         M.Datepicker.init(document.querySelectorAll('.datepicker'), {
-            format: 'dd-mm-yyyy',
+            format: alertLocale === 'en-US' ? 'mm-dd-yyyy' : 'dd-mm-yyyy',
             i18n: {
-                cancel: 'Annuler',
-                clear: 'Effacer',
-                done: 'Ok',
-                months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
-                monthsShort: ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'],
-                weekdays: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
-                weekdaysShort: ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'],
-                weekdaysAbbrev: ['D', 'L', 'M', 'M', 'J', 'V', 'S']
+                cancel: alertLocale === 'en-US' ? 'Cancel' : 'Annuler',
+                clear: alertLocale === 'en-US' ? 'Clear' : 'Effacer',
+                done: 'OK',
+                months: alertMonths,
+                monthsShort: alertMonthsShort,
+                weekdays: alertWeekdays.map(date => new Intl.DateTimeFormat(alertLocale, { weekday: 'long' }).format(date)),
+                weekdaysShort: alertWeekdays.map(date => new Intl.DateTimeFormat(alertLocale, { weekday: 'short' }).format(date)),
+                weekdaysAbbrev: alertWeekdays.map(date => new Intl.DateTimeFormat(alertLocale, { weekday: 'short' }).format(date).slice(0, 1).toUpperCase())
             }
         });
         M.Parallax.init(document.querySelectorAll('.parallax'));

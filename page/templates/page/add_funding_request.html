@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block title %}Ajouter une demande de financement - Ensemble 224{% endblock %}
+{% block title %}{% trans "Ajouter une demande de financement" %} - Ensemble 224{% endblock %}
 {% block extra_head %}
-  <meta name="description" content="Soumettez une nouvelle demande de financement sur Ensemble 224 pour des soins médicaux, une campagne religieuse ou communautaire.">
+  <meta name="description" content="{% trans 'Soumettez une nouvelle demande de financement sur Ensemble 224 pour des soins médicaux, une campagne religieuse ou communautaire.' %}">
 {% endblock %}
 {% block extracss %}
 <link rel="stylesheet" href="{% static 'css/custom_css.css' %}">
@@ -11,10 +12,12 @@
 {% block content %}
   <main role="main" class="sos-form-page">
     <section class="section container" aria-labelledby="add-fund-heading">
-      <h1 id="add-fund-heading" class="center-align">Formulaire d'ajout de demande de financement</h1>
-      <p class="form-required-note center-align"><span class="required-mark">*</span> Champs obligatoires</p>
+      <h1 id="add-fund-heading" class="center-align">{% trans "Formulaire d'ajout de demande de financement" %}</h1>
+      <p class="form-required-note center-align"><span class="required-mark">*</span> {% trans "Champs obligatoires" %}</p>
 
-      <form method="post" enctype="multipart/form-data" class="row sos-form-grid" data-location-cascade="true">
+      <form method="post" enctype="multipart/form-data" class="row sos-form-grid" data-location-cascade="true"
+            data-upload-empty="{% trans 'Aucun fichier sélectionné' %}" data-upload-add="{% trans 'Ajouter' %}"
+            data-upload-remove="{% trans 'Retirer' %}" data-upload-replace="{% trans 'Remplacer' %}">
         {% csrf_token %}
         {% if form.non_field_errors %}
           <div class="col s12">
@@ -42,15 +45,15 @@
               <div class="upload-dropzone-head">
                 <span class="upload-dropzone-icon material-icons">image</span>
                 <div class="upload-dropzone-copy">
-                  <strong>Image principale{% if form.principal_image.field.required %} <span class="required-mark" aria-hidden="true">*</span>{% endif %}</strong>
-                  <span>Glissez-déposez votre image ici ou cliquez pour choisir un fichier.</span>
+                  <strong>{% trans "Image principale" %}{% if form.principal_image.field.required %} <span class="required-mark" aria-hidden="true">*</span>{% endif %}</strong>
+                  <span>{% trans "Glissez-déposez votre image ici ou cliquez pour choisir un fichier." %}</span>
                 </div>
                 <span class="upload-dropzone-action" data-upload-action="principal_image">
                   <i class="material-icons">add_photo_alternate</i>
-                  <em>Ajouter</em>
+                  <em>{% trans "Ajouter" %}</em>
                 </span>
               </div>
-              <small>Formats autorisés : JPG, JPEG, PNG, WEBP, AVIF. Taille max : 3 MB.</small>
+              <small>{% trans "Formats autorisés : JPG, JPEG, PNG, WEBP, AVIF. Taille max : 3 MB." %}</small>
             </label>
             {{ form.principal_image }}
             <div class="upload-preview" data-upload-preview="principal_image"></div>
@@ -81,15 +84,15 @@
               <div class="upload-dropzone-head">
                 <span class="upload-dropzone-icon material-icons">attach_file</span>
                 <div class="upload-dropzone-copy">
-                  <strong>Documents supplémentaires</strong>
-                  <span>Glissez-déposez vos documents ici ou cliquez pour sélectionner plusieurs fichiers.</span>
+                  <strong>{% trans "Documents supplémentaires" %}</strong>
+                  <span>{% trans "Glissez-déposez vos documents ici ou cliquez pour sélectionner plusieurs fichiers." %}</span>
                 </div>
                 <span class="upload-dropzone-action" data-upload-action="optional_docs">
                   <i class="material-icons">add_circle</i>
-                  <em>Ajouter</em>
+                  <em>{% trans "Ajouter" %}</em>
                 </span>
               </div>
-              <small>Jusqu'à 5 fichiers (PDF, JPG, JPEG, PNG, WEBP, AVIF), 1 MB max par fichier.</small>
+              <small>{% trans "Jusqu'à 5 fichiers (PDF, JPG, JPEG, PNG, WEBP, AVIF), 1 MB max par fichier." %}</small>
             </label>
             {{ form.optional_docs }}
             <div class="upload-preview upload-preview-list" data-upload-preview="optional_docs"></div>
@@ -106,13 +109,13 @@
         {% endif %}
 
         <div class="col s12 center-align form-submit-row">
-          <button type="submit" class="btn-large green waves-effect waves-light" aria-label="Soumettre la demande" data-submit-button data-loading-label="Envoi en cours…">
+          <button type="submit" class="btn-large green waves-effect waves-light" aria-label="{% trans 'Soumettre la demande' %}" data-submit-button data-loading-label="{% trans 'Envoi en cours…' %}">
             <i class="material-icons" aria-hidden="true">send</i>
-            <span data-submit-button-label>Ajouter la demande</span>
+            <span data-submit-button-label>{% trans "Ajouter la demande" %}</span>
           </button>
           <p class="form-submit-status" data-submit-status role="status" aria-live="polite" aria-atomic="true" hidden>
             <i class="material-icons" aria-hidden="true">autorenew</i>
-            <span>Envoi de votre demande en cours. Veuillez patienter…</span>
+            <span>{% trans "Envoi de votre demande en cours. Veuillez patienter…" %}</span>
           </p>
         </div>
       </form>

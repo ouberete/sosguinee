@@ -23,6 +23,28 @@ ALLOWED_PRINCIPAL_IMAGE_EXTENSIONS = {
     ".webp",
     ".avif",
 }
+FUNDING_TYPE_LABELS = {
+    name: _(name) for name in (
+        "Urgence médicale",
+        "Soutien humanitaire",
+        "Éducation / scolarité",
+        "Reconstruction / logement",
+        "Appui aux sinistrés",
+        "Activité génératrice de revenus",
+        "Autre besoin",
+    )
+}
+LOSS_ALERT_TYPE_LABELS = {
+    name: _(name) for name in (
+        "Personne disparue",
+        "Enfant disparu",
+        "Document perdu",
+        "Téléphone perdu",
+        "Véhicule disparu",
+        "Objet précieux perdu",
+        "Autre perte",
+    )
+}
 IMAGE_FORMAT_BY_EXTENSION = {
     ".jpg": "JPEG",
     ".jpeg": "JPEG",
@@ -163,19 +185,19 @@ class FundingRequestForm(forms.ModelForm):
     description_needs = forms.CharField(
         widget=forms.Textarea(attrs={'rows': 2, 'class': 'materialize-textarea compact-textarea'}),
         max_length=255,
-        help_text='Max. 255 characters',
-        label="Description des besoins",
+        help_text=_("Max. 255 characters"),
+        label=_("Description des besoins"),
         initial="",
         strip=True
     )
-    start_date = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}), required=True, label="Date de debut")
-    end_date = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}), required=True, label="Date de fin")
+    start_date = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}), required=True, label=_("Date de debut"))
+    end_date = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}), required=True, label=_("Date de fin"))
     optional_docs = MultipleFileField(required=False)
     compress_principal_image = forms.BooleanField(
         required=False,
         initial=False,
-        label="Compresser l'image principale",
-        help_text="Optionnel: réduire le poids du fichier avant sauvegarde.",
+        label=_("Compresser l'image principale"),
+        help_text=_("Optionnel: réduire le poids du fichier avant sauvegarde."),
         widget=forms.CheckboxInput(attrs={'class': 'filled-in'})
     )
 
@@ -188,6 +210,24 @@ class FundingRequestForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        labels = {
+            'beneficiary_name': _("Nom du bénéficiaire"),
+            'funding_request_type': _("Type de financement"),
+            'funding_amount': _("Montant demandé (GNF)"),
+            'title': _("Titre de la demande"),
+            'region': _("Région"),
+            'prefecture': _("Préfecture"),
+            'commune': _("Commune"),
+            'quarter': _("Quartier"),
+            'address': _("Adresse"),
+            'email': _("Email"),
+            'phone': _("Téléphone"),
+            'principal_image': _("Image principale"),
+        }
+        for field_name, label in labels.items():
+            if field_name in self.fields:
+                self.fields[field_name].label = label
+        self.fields['funding_request_type'].label_from_instance = lambda obj: FUNDING_TYPE_LABELS.get(obj.name, obj.name)
         self.fields['region'].queryset = Region.objects.all().order_by('name')
         self.fields['prefecture'].queryset = Prefecture.objects.none()
         self.fields['commune'].queryset = Commune.objects.none()
@@ -237,8 +277,8 @@ class FundingRequestForm(forms.ModelForm):
         start_date = cleaned_data.get('start_date')
         end_date = cleaned_data.get('end_date')
         if start_date and end_date and start_date > end_date:
-            self.add_error('start_date', 'La date de fin doit être superieur a la date de debut')
-            self.add_error('end_date', 'La date de fin doit être superieur a la date de debut')
+            self.add_error('start_date', _("La date de fin doit être supérieure à la date de début."))
+            self.add_error('end_date', _("La date de fin doit être supérieure à la date de début."))
         return cleaned_data
 
     def clean_principal_image(self):
@@ -262,7 +302,7 @@ class FundingRequestForm(forms.ModelForm):
             principal_image.seek(0)
             Image.open(principal_image).verify()
         except Exception:
-            raise forms.ValidationError("Le fichier image principal semble corrompu ou invalide.")
+            raise forms.ValidationError(_("Le fichier image principal semble corrompu ou invalide."))
         finally:
             try:
                 principal_image.seek(0)
@@ -288,15 +328,15 @@ class FundingRequestForm(forms.ModelForm):
 
 
 class LossAlertForm(forms.ModelForm):
-    hour_alert = forms.TimeField(widget=forms.TimeInput(attrs={'type': 'time'}), required=False, label="Heure d'alerte")
-    date_alert = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}), required=True, label="Date d'alerte")
-    description = forms.CharField(widget=forms.Textarea(attrs={'rows': 2, 'class': 'materialize-textarea compact-textarea col s12 m12'}), label="Description")
+    hour_alert = forms.TimeField(widget=forms.TimeInput(attrs={'type': 'time'}), required=False, label=_("Heure d'alerte"))
+    date_alert = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}), required=True, label=_("Date d'alerte"))
+    description = forms.CharField(widget=forms.Textarea(attrs={'rows': 2, 'class': 'materialize-textarea compact-textarea col s12 m12'}), label=_("Description"))
     optional_docs = MultipleFileField(required=False)
     compress_principal_image = forms.BooleanField(
         required=False,
         initial=False,
-        label="Compresser l'image principale",
-        help_text="Optionnel: réduire le poids du fichier avant sauvegarde.",
+        label=_("Compresser l'image principale"),
+        help_text=_("Optionnel: réduire le poids du fichier avant sauvegarde."),
         widget=forms.CheckboxInput(attrs={'class': 'filled-in'})
     )
 
@@ -306,6 +346,22 @@ class LossAlertForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        labels = {
+            'name': _("Nom"),
+            'loss_alert_type': _("Type d'alerte"),
+            'email': _("Email"),
+            'phone': _("Téléphone"),
+            'region': _("Région"),
+            'prefecture': _("Préfecture"),
+            'commune': _("Commune"),
+            'quarter': _("Quartier"),
+            'address': _("Adresse"),
+            'principal_image': _("Image principale"),
+        }
+        for field_name, label in labels.items():
+            if field_name in self.fields:
+                self.fields[field_name].label = label
+        self.fields['loss_alert_type'].label_from_instance = lambda obj: LOSS_ALERT_TYPE_LABELS.get(obj.name, obj.name)
         self.fields['region'].queryset = Region.objects.all().order_by('name')
         self.fields['prefecture'].queryset = Prefecture.objects.none()
         self.fields['commune'].queryset = Commune.objects.none()
@@ -371,7 +427,7 @@ class LossAlertForm(forms.ModelForm):
             principal_image.seek(0)
             Image.open(principal_image).verify()
         except Exception:
-            raise forms.ValidationError("Le fichier image principal semble corrompu ou invalide.")
+            raise forms.ValidationError(_("Le fichier image principal semble corrompu ou invalide."))
         finally:
             try:
                 principal_image.seek(0)

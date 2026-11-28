@@ -1,12 +1,13 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load i18n %}
 {% load custom_filters %}
 
-{% block title %}Demandes de financement - Ensemble 224{% endblock %}
+{% block title %}{% trans "Demandes de financement" %} - Ensemble 224{% endblock %}
 {% block extra_head %}
-<meta name="description" content="Consultez et filtrez les demandes de financement solidaires sur Ensemble 224.">
-<meta property="og:title" content="Demandes de financement - Ensemble 224">
-<meta property="og:description" content="Filtrez les demandes de financement par bénéficiaire, montant, date, statut et type.">
+<meta name="description" content="{% trans 'Consultez et filtrez les demandes de financement solidaires sur Ensemble 224.' %}">
+<meta property="og:title" content="{% trans 'Demandes de financement' %} - Ensemble 224">
+<meta property="og:description" content="{% trans 'Filtrez les demandes de financement par bénéficiaire, montant, date, statut et type.' %}">
 {% endblock %}
 {% block extracss %}
 <link rel="stylesheet" href="{% static 'css/custom_css.css' %}">
@@ -15,75 +16,75 @@
 
 <main role="main">
   <section class="parallax-container valign-wrapper hero-section hero-list-page" role="banner"
-    aria-label="Bannière financement">
+    aria-label="{% trans 'Bannière financement' %}">
     <div class="parallax">
-      <img src="{% static 'img/hero_1.png' %}" alt="Solidarité Guinée">
+      <img src="{% static 'img/hero_1.png' %}" alt="{% trans 'Solidarité Guinée' %}">
     </div>
     <div class="container center-align white-text hero-content">
       <div class="row">
         <div class="col s12">
-          <h1 class="header light text-shadow">Demandes de financement</h1>
-          <h5 class="light text-shadow">Filtrez et explorez les demandes de solidarité médicale et communautaire.</h5>
+          <h1 class="header light text-shadow">{% trans "Demandes de financement" %}</h1>
+          <h5 class="light text-shadow">{% trans "Filtrez et explorez les demandes de solidarité médicale et communautaire." %}</h5>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section container page-width-wide" aria-labelledby="filter-heading">
-    <h2 id="filter-heading" class="center-align light">Filtrer les demandes</h2>
+    <h2 id="filter-heading" class="center-align light">{% trans "Filtrer les demandes" %}</h2>
     <form id="filterForm" method="get" action="" class="row card-panel grey lighten-5 z-depth-1" onsubmit="return false;">
       <div class="input-field col s12 m6 l4">
         <input id="beneficiary_name" type="text" name="beneficiary_name" value="{{ request.GET.beneficiary_name }}">
-        <label for="beneficiary_name">Bénéficiaire</label>
+        <label for="beneficiary_name">{% trans "Bénéficiaire" %}</label>
       </div>
       <div class="input-field col s12 m6 l4">
         <input id="min_amount" type="number" name="min_amount" step="0.01" value="{{ request.GET.min_amount }}">
-        <label for="min_amount">Montant min (GNF)</label>
+        <label for="min_amount">{% trans "Montant min (GNF)" %}</label>
       </div>
       <div class="input-field col s12 m6 l4">
         <input id="max_amount" type="number" name="max_amount" step="0.01" value="{{ request.GET.max_amount }}">
-        <label for="max_amount">Montant max (GNF)</label>
+        <label for="max_amount">{% trans "Montant max (GNF)" %}</label>
       </div>
       <div class="input-field col s12 m6 l4">
         <input id="start_date" type="text" class="datepicker" name="start_date" value="{{ request.GET.start_date }}">
-        <label for="start_date">Date début</label>
+        <label for="start_date">{% trans "Date début" %}</label>
       </div>
       <div class="input-field col s12 m6 l4">
         <input id="end_date" type="text" class="datepicker" name="end_date" value="{{ request.GET.end_date }}">
-        <label for="end_date">Date fin</label>
+        <label for="end_date">{% trans "Date fin" %}</label>
       </div>
       <div class="input-field col s12 m6 l4">
         <select id="status" name="status">
-          <option value="" {% if not request.GET.status %}selected{% endif %}>Tous les statuts</option>
+          <option value="" {% if not request.GET.status %}selected{% endif %}>{% trans "Tous les statuts" %}</option>
           {% for s in funding_request_statuses %}
-          <option value="{{ s.name }}" {% if request.GET.status == s.name %}selected{% endif %}>{{ s.name }}</option>
+          <option value="{{ s.name }}" {% if request.GET.status == s.name %}selected{% endif %}>{% trans s.name %}</option>
           {% endfor %}
         </select>
-        <label for="status">Statut</label>
+        <label for="status">{% trans "Statut" %}</label>
       </div>
       <div class="input-field col s12 m6 l4">
         <select id="funding_type" name="funding_type">
-          <option value="" {% if not request.GET.funding_type %}selected{% endif %}>Tous les types</option>
+          <option value="" {% if not request.GET.funding_type %}selected{% endif %}>{% trans "Tous les types" %}</option>
           {% for t in funding_request_types %}
-          <option value="{{ t.name }}" {% if request.GET.funding_type == t.name %}selected{% endif %}>{{ t.name }}</option>
+          <option value="{{ t.name }}" {% if request.GET.funding_type == t.name %}selected{% endif %}>{% trans t.name %}</option>
           {% endfor %}
         </select>
-        <label for="funding_type">Type financement</label>
+        <label for="funding_type">{% trans "Type financement" %}</label>
       </div>
       <div class="col s12 m6 l4 center-align filter-buttons">
         <button type="submit" class="btn waves-effect waves-light blue darken-3 full-width">
-          <i class="material-icons left">search</i> Appliquer
+          <i class="material-icons left">search</i> {% trans "Appliquer" %}
         </button>
         <a href="{% url 'funding_request_list' %}"
           class="btn-flat waves-effect waves-light red-text text-darken-2 full-width reset-button">
-          <i class="material-icons left">clear</i> Réinitialiser
+          <i class="material-icons left">clear</i> {% trans "Réinitialiser" %}
         </a>
       </div>
     </form>
   </section>
 
   <section class="section page-width-wide" aria-labelledby="results-heading">
-    <h2 id="results-heading" class="center-align light">Demandes de financement</h2>
+    <h2 id="results-heading" class="center-align light">{% trans "Demandes de financement" %}</h2>
     <div id="loader" style="display: none;"></div>
     <div id="results-count" class="right-align grey-text" style="margin-bottom: 8px;"></div>
     <div id="fundings-container" class="row funding-grid funding-grid-wiseed"></div>
@@ -97,18 +98,74 @@
 
 {% block extrajs %}
 <script>
+  const dateLocale = document.documentElement.lang === 'en' ? 'en-US' : 'fr-FR';
+  const monthNames = Array.from({ length: 12 }, (_, month) =>
+    new Intl.DateTimeFormat(dateLocale, { month: 'long' }).format(new Date(2024, month, 1))
+  );
+  const monthNamesShort = Array.from({ length: 12 }, (_, month) =>
+    new Intl.DateTimeFormat(dateLocale, { month: 'short' }).format(new Date(2024, month, 1))
+  );
+  const weekdayDates = Array.from({ length: 7 }, (_, day) => new Date(2024, 5, 2 + day));
+  const weekdayNames = weekdayDates.map(date => new Intl.DateTimeFormat(dateLocale, { weekday: 'long' }).format(date));
+  const weekdayNamesShort = weekdayDates.map(date => new Intl.DateTimeFormat(dateLocale, { weekday: 'short' }).format(date));
+  window.fundingI18n = {
+    pending: "{% trans 'En attente'|escapejs %}",
+    inProgress: "{% trans 'En cours'|escapejs %}",
+    completed: "{% trans 'Terminé'|escapejs %}",
+    collected: "{% trans 'Collecté'|escapejs %}",
+    closed: "{% trans 'Clôturé'|escapejs %}",
+    closedLegacy: "{% trans 'Clos'|escapejs %}",
+    types: {
+      "Urgence médicale": "{% trans 'Urgence médicale'|escapejs %}",
+      "Soutien humanitaire": "{% trans 'Soutien humanitaire'|escapejs %}",
+      "Éducation / scolarité": "{% trans 'Éducation / scolarité'|escapejs %}",
+      "Reconstruction / logement": "{% trans 'Reconstruction / logement'|escapejs %}",
+      "Appui aux sinistrés": "{% trans 'Appui aux sinistrés'|escapejs %}",
+      "Activité génératrice de revenus": "{% trans 'Activité génératrice de revenus'|escapejs %}",
+      "Autre besoin": "{% trans 'Autre besoin'|escapejs %}"
+    },
+    funding: "{% trans 'Financement'|escapejs %}",
+    daysRemaining: "{% trans 'jours restants'|escapejs %}",
+    noDeadline: "{% trans 'Sans échéance'|escapejs %}",
+    request: "{% trans 'Demande de financement'|escapejs %}",
+    beneficiary: "{% trans 'Bénéficiaire'|escapejs %}",
+    noDescription: "{% trans 'Aucune description disponible.'|escapejs %}",
+    collectedOf: "{% trans 'collectés sur'|escapejs %}",
+    reached: "{% trans 'atteint'|escapejs %}",
+    exceeded: "{% trans 'Objectif dépassé de'|escapejs %}",
+    fund: "{% trans 'Financer'|escapejs %}",
+    details: "{% trans 'Voir détails'|escapejs %}",
+    close: "{% trans 'Clôturer'|escapejs %}",
+    closeConfirm: "{% trans 'Voulez-vous vraiment clôturer cette demande de financement ?'|escapejs %}",
+    see: "{% trans 'Voir'|escapejs %}",
+    share: "{% trans 'Aide'|escapejs %}",
+    foundSingular: "{% trans 'demande trouvée'|escapejs %}",
+    foundPlural: "{% trans 'demandes trouvées'|escapejs %}",
+    emptyTitle: "{% trans 'Aucune demande de financement à afficher'|escapejs %}",
+    emptyHint: "{% trans 'Essayez de modifier vos filtres ou revenez plus tard.'|escapejs %}",
+    previous: "{% trans 'Précédent'|escapejs %}",
+    page: "{% trans 'Page'|escapejs %}",
+    of: "{% trans 'sur'|escapejs %}",
+    next: "{% trans 'Suivant'|escapejs %}",
+    loadError: "{% trans 'Erreur lors du chargement des demandes de financement'|escapejs %}",
+    connectionError: "{% trans 'Vérifiez votre connexion internet et réessayez.'|escapejs %}",
+    retry: "{% trans 'Réessayer'|escapejs %}",
+    closedSuccess: "{% trans 'Demande clôturée avec succès.'|escapejs %}",
+    closeError: "{% trans 'Erreur lors de la clôture.'|escapejs %}",
+    closeForbidden: "{% trans 'Vous n’êtes pas autorisé à clôturer cette demande.'|escapejs %}"
+  };
   document.addEventListener('DOMContentLoaded', function () {
     M.Datepicker.init(document.querySelectorAll('.datepicker'), {
-      format: 'dd-mm-yyyy',
+      format: dateLocale === 'en-US' ? 'mm-dd-yyyy' : 'dd-mm-yyyy',
       i18n: {
-        cancel: 'Annuler',
-        clear: 'Effacer',
-        done: 'Ok',
-        months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
-        monthsShort: ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'],
-        weekdays: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
-        weekdaysShort: ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'],
-        weekdaysAbbrev: ['D', 'L', 'M', 'M', 'J', 'V', 'S']
+        cancel: dateLocale === 'en-US' ? 'Cancel' : 'Annuler',
+        clear: dateLocale === 'en-US' ? 'Clear' : 'Effacer',
+        done: dateLocale === 'en-US' ? 'OK' : 'OK',
+        months: monthNames,
+        monthsShort: monthNamesShort,
+        weekdays: weekdayNames,
+        weekdaysShort: weekdayNamesShort,
+        weekdaysAbbrev: weekdayNamesShort.map(day => day.slice(0, 1).toUpperCase())
       }
     });
     M.Parallax.init(document.querySelectorAll('.parallax'));

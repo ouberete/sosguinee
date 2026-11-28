@@ -1,3 +1,5 @@
+const lossAlertI18n = window.lossAlertI18n || {};
+
 function convertToSQLDate(dateStr) {
     if (!dateStr) return '';
     const [day, month, year] = dateStr.split('-');
@@ -92,19 +94,20 @@ function buildLocation(alert) {
     if (locationParts.length > 0) {
         return locationParts.join(', ');
     }
-    return alert.address || 'Lieu non precise';
+    return alert.address || lossAlertI18n.unknownPlace;
 }
 
 function GenerateLossAlertList(response) {
     $('#pagination').empty();
-    $('#results-count').text(`${response.pagination.total_elements} alerte(s) trouvée(s)`);
+    const total = response.pagination.total_elements;
+    $('#results-count').text(`${total} ${total === 1 ? lossAlertI18n.foundSingular : lossAlertI18n.foundPlural}`);
 
     if (response.loss_alerts.length === 0) {
         $('#alerts-container').append(`
             <div class="empty-state">
                 <i class="material-icons empty-state-icon">search_off</i>
-                <h5>Aucune alerte a afficher</h5>
-                <p>Essayez de modifier vos filtres ou revenez plus tard.</p>
+                <h5>${lossAlertI18n.emptyTitle}</h5>
+                <p>${lossAlertI18n.emptyHint}</p>
             </div>
         `);
         $('#loader').hide();
@@ -112,35 +115,36 @@ function GenerateLossAlertList(response) {
     }
 
     response.loss_alerts.forEach(function (lossAlert, index) {
-        const statusLabel = lossAlert.status_alert_name || 'En attente';
-        const typeLabel = lossAlert.type_alert_name || 'Alerte';
+        const rawStatusLabel = lossAlert.status_alert_name || 'En attente';
+        const statusLabel = lossAlertI18n.statuses[rawStatusLabel] || rawStatusLabel;
+        const typeLabel = lossAlertI18n.types[lossAlert.type_alert_name] || lossAlert.type_alert_name || lossAlertI18n.alert;
         const imgSrc = lossAlert.principal_image_url || '/static/img/default_alert.png';
-        const title = escapeHtml(lossAlert.name || 'Alerte de perte');
-        const description = escapeHtml(truncateText(lossAlert.description || 'Signalement en attente de details complementaires.', 130));
+        const title = escapeHtml(lossAlert.name || lossAlertI18n.lossAlert);
+        const description = escapeHtml(truncateText(lossAlert.description || lossAlertI18n.noDetails, 130));
         const fullUrl = `${window.location.origin}${lossAlert.details_url}`;
-        const shareTitle = `Alerte de perte : ${lossAlert.name} - Ensemble 224`;
+        const shareTitle = `${lossAlertI18n.share}: ${lossAlert.name} - Ensemble 224`;
         const locationText = escapeHtml(buildLocation(lossAlert));
-        const dateText = lossAlert.date_alert || 'Date inconnue';
-        const hourText = lossAlert.hour_alert || 'Heure non precisee';
+        const dateText = lossAlert.date_alert || lossAlertI18n.unknownDate;
+        const hourText = lossAlert.hour_alert || lossAlertI18n.unknownTime;
         const animDelay = `animation-delay: ${index * 0.07}s`;
-        const toneClass = getStatusTone(statusLabel);
+        const toneClass = getStatusTone(rawStatusLabel);
 
         const phoneLink = lossAlert.phone
             ? `<a href="tel:${lossAlert.phone}" class="btn-small waves-effect waves-light red lighten-1" aria-label="Contacter ${title}">
-                    <i class="material-icons left">call</i> Appeler
+                    <i class="material-icons left">call</i> ${lossAlertI18n.call}
                </a>`
             : '';
 
         const closeBtn = lossAlert.is_creator && !isClosedStatus(lossAlert.status_alert_name || '')
-            ? `<button class="btn waves-effect waves-light grey darken-1 close-btn" data-public-id="${lossAlert.public_id}" data-close-url="${lossAlert.close_url}" onclick="return confirm('Voulez-vous vraiment cloturer cette alerte ?')">
-                    <i class="material-icons left">check_circle</i> Cloturer
+            ? `<button class="btn waves-effect waves-light grey darken-1 close-btn" data-public-id="${lossAlert.public_id}" data-close-url="${lossAlert.close_url}" data-confirm="${escapeHtml(lossAlertI18n.closeConfirm)}">
+                    <i class="material-icons left">check_circle</i> ${lossAlertI18n.close}
                </button>`
             : '';
 
         $('#alerts-container').append(`
             <div class="col s12 m6 l4 card-animate" style="${animDelay}">
                 <article class="bf-card bf-alert-card" role="article" aria-labelledby="alert-title-${lossAlert.id}">
-                    <a class="bf-card-image image-loading-frame" href="${lossAlert.details_url}" aria-label="Voir ${title}">
+                    <a class="bf-card-image image-loading-frame" href="${lossAlert.details_url}" aria-label="${lossAlertI18n.see} ${title}">
                         <img data-image-loading data-image-fallback="/static/img/default_alert.png" src="${imgSrc}" alt="${title}" loading="lazy">
                         <span class="bf-card-badge ${toneClass}">
                             <i class="material-icons">campaign</i>
@@ -173,7 +177,7 @@ function GenerateLossAlertList(response) {
 
                         <div class="bf-card-actions">
                             <a href="${lossAlert.details_url}" id="${lossAlert.id}-dalerte" class="btn waves-effect waves-light red darken-1">
-                                Voir l'alerte
+                                ${lossAlertI18n.viewAlert}
                             </a>
                             ${phoneLink}
                         </div>
@@ -192,12 +196,12 @@ function GenerateLossAlertList(response) {
     });
 
     if (response.pagination.has_previous) {
-        $('#pagination').append(`<button class="btn-page btn waves-effect waves-light" data-page="${response.pagination.current_page - 1}">Precedent
+        $('#pagination').append(`<button class="btn-page btn waves-effect waves-light" data-page="${response.pagination.current_page - 1}">${lossAlertI18n.previous}
                                  <i class="material-icons left">chevron_left</i></button>`);
     }
-    $('#pagination').append(`<span>&nbsp;&nbsp;Page ${response.pagination.current_page} sur ${response.pagination.total_pages}</span>`);
+    $('#pagination').append(`<span>&nbsp;&nbsp;${lossAlertI18n.page} ${response.pagination.current_page} ${lossAlertI18n.of} ${response.pagination.total_pages}</span>`);
     if (response.pagination.has_next) {
-        $('#pagination').append(`<button class="btn-page btn waves-effect waves-light" data-page="${response.pagination.current_page + 1}">Suivant
+        $('#pagination').append(`<button class="btn-page btn waves-effect waves-light" data-page="${response.pagination.current_page + 1}">${lossAlertI18n.next}
                                  <i class="material-icons right">chevron_right</i></button>`);
     }
 }
@@ -227,10 +231,10 @@ $(document).ready(function () {
                 $('#alerts-container').append(`
                     <div class="error-state">
                         <i class="material-icons error-state-icon">cloud_off</i>
-                        <h5>Erreur lors du chargement des alertes</h5>
-                        <p>Verifiez votre connexion internet et reessayez.</p>
+                        <h5>${lossAlertI18n.errorTitle}</h5>
+                        <p>${lossAlertI18n.connectionError}</p>
                         <button class="btn waves-effect waves-light red darken-1" onclick="location.reload()">
-                            <i class="material-icons left">refresh</i> Reessayer
+                            <i class="material-icons left">refresh</i> ${lossAlertI18n.retry}
                         </button>
                     </div>
                 `);
@@ -287,10 +291,10 @@ $(document).ready(function () {
                 $('#alerts-container').append(`
                     <div class="error-state">
                         <i class="material-icons error-state-icon">cloud_off</i>
-                        <h5>Erreur lors du chargement des alertes</h5>
-                        <p>Verifiez votre connexion internet et reessayez.</p>
+                        <h5>${lossAlertI18n.errorTitle}</h5>
+                        <p>${lossAlertI18n.connectionError}</p>
                         <button class="btn waves-effect waves-light red darken-1" onclick="location.reload()">
-                            <i class="material-icons left">refresh</i> Reessayer
+                            <i class="material-icons left">refresh</i> ${lossAlertI18n.retry}
                         </button>
                     </div>
                 `);
@@ -302,6 +306,7 @@ $(document).ready(function () {
         e.preventDefault();
         const btn = $(this);
         const closeUrl = btn.data('close-url');
+        if (!window.confirm(btn.data('confirm'))) return;
 
         $.ajax({
             url: closeUrl,
@@ -310,15 +315,15 @@ $(document).ready(function () {
                 'X-CSRFToken': $('input[name=csrfmiddlewaretoken]').val() || getCookie('csrftoken')
             },
             success: function () {
-                M.toast({ html: 'Alerte cloturee avec succes.', classes: 'green' });
+                M.toast({ html: lossAlertI18n.closedSuccess, classes: 'green' });
                 loadLossAlerts(1);
             },
             error: function (xhr) {
-                let errorMsg = 'Erreur lors de la cloture.';
+                let errorMsg = lossAlertI18n.closeError;
                 if (xhr.responseJSON && xhr.responseJSON.error) {
                     errorMsg = xhr.responseJSON.error;
                 } else if (xhr.status === 403) {
-                    errorMsg = 'Vous n etes pas autorise a cloturer cette alerte.';
+                    errorMsg = lossAlertI18n.closeForbidden;
                 }
                 M.toast({ html: errorMsg, classes: 'red' });
             }

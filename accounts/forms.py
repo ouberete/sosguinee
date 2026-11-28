@@ -8,6 +8,7 @@ from django.utils.html import format_html
 #from django.forms.widgets import RadioSelect
 from django.forms.utils import flatatt
 from django.contrib.auth import authenticate
+from django.utils.translation import gettext_lazy as _
 from crispy_forms.helper import FormHelper
 from PIL import Image
 import os
@@ -65,13 +66,13 @@ class PrivateDocumentValidationMixin:
 
 class LoginForm(forms.Form):
     username = forms.CharField(
-        label="Identifiant (Email ou nom d'utilisateur)",
+        label=_("Identifiant (Email ou nom d'utilisateur)"),
         widget=forms.TextInput(attrs={
             'class': 'validate',
         })
     )
     password = forms.CharField(
-        label="Mot de passe",
+        label=_("Mot de passe"),
         strip=False,
         widget=forms.PasswordInput(attrs={
             'class': 'validate',
@@ -92,7 +93,7 @@ class LoginForm(forms.Form):
             )
 
             if not candidates:
-                raise forms.ValidationError("Identifiant ou Mot de passe incorrect.")
+                raise forms.ValidationError(_("Identifiant ou Mot de passe incorrect."))
 
             # Si plusieurs utilisateurs correspondent (ex: même email sur plusieurs comptes),
             # on vérifie le mot de passe sur chacun pour identifier le bon compte.
@@ -103,7 +104,7 @@ class LoginForm(forms.Form):
                     break
 
             if user_obj is None:
-                raise forms.ValidationError("Identifiant ou Mot de passe incorrect.")
+                raise forms.ValidationError(_("Identifiant ou Mot de passe incorrect."))
 
             profile = UserDetails.objects.filter(user=user_obj).order_by('-created_at').first()
             account_status = profile.user_status if profile and profile.user_status else (
@@ -112,7 +113,7 @@ class LoginForm(forms.Form):
 
             if account_status == "Blocked":
                 raise forms.ValidationError(
-                    "Votre compte a ete bloque. Veuillez contacter l'administrateur."
+                    _("Votre compte a ete bloque. Veuillez contacter l'administrateur.")
                 )
 
             if not user_obj.is_active:
@@ -121,8 +122,7 @@ class LoginForm(forms.Form):
                     user_obj.save(update_fields=["is_active"])
                 else:
                     raise forms.ValidationError(
-                        "Votre compte n'est pas encore actif. "
-                        "Veuillez verifier votre email d'activation."
+                        _("Votre compte n'est pas encore actif. Veuillez verifier votre email d'activation.")
                     )
 
             user = authenticate(username=user_obj.username, password=pwd)
@@ -138,39 +138,39 @@ class LoginForm(forms.Form):
 class RegisterForm(UserCreationForm):
     first_name = forms.CharField(
         required=True,
-        label="Prénom",
+        label=_("Prénom"),
         widget=forms.TextInput(attrs={
             'class': 'validate',
         }),
-        error_messages={'required': "Votre prénom est requis."}
+        error_messages={'required': _("Votre prénom est requis.")}
     )
     last_name = forms.CharField(
         required=True,
-        label="Nom",
+        label=_("Nom"),
         widget=forms.TextInput(attrs={
             'class': 'validate',
         }),
-        error_messages={'required': "Votre nom est requis."}
+        error_messages={'required': _("Votre nom est requis.")}
     )
     email = forms.EmailField(
         required=True,
-        label="Email",
+        label=_("Email"),
         widget=forms.EmailInput(attrs={
             'class': 'validate',
         }),
         error_messages={
-            'required': "Votre email est requis.",
-            'invalid': "Format d'email invalide.",
+            'required': _("Votre email est requis."),
+            'invalid': _("Format d'email invalide."),
         }
     )
     civility = forms.ChoiceField(
         choices=UserDetails.CIVILITY_CHOICES,
-        label="Civilité",
+        label=_("Civilité"),
         widget=forms.Select(attrs={'class': 'browser-default'}),
-        error_messages={'required': "Veuillez sélectionner votre civilité."}
+        error_messages={'required': _("Veuillez sélectionner votre civilité.")}
     )
     password1 = forms.CharField(
-        label="Mot de passe",
+        label=_("Mot de passe"),
         strip=False,
         widget=forms.PasswordInput(attrs={
             'class': 'validate',
@@ -179,14 +179,14 @@ class RegisterForm(UserCreationForm):
         })
     )
     password2 = forms.CharField(
-        label="Confirmer le mot de passe",
+        label=_("Confirmer le mot de passe"),
         strip=False,
         widget=forms.PasswordInput(attrs={
             'class': 'validate',
             'id': 'password-field2',    # <- on fixe un id simple
             'error': "La confirmation du mot de passe est requise."
         }),
-        help_text="Entrez le même mot de passe que précédemment, pour vérification."
+        help_text=_("Entrez le même mot de passe que précédemment, pour vérification.")
     )
     class Meta:
         model = User
@@ -197,22 +197,22 @@ class RegisterForm(UserCreationForm):
         }
         error_messages = {
             'username': {
-                'required': "Le nom d'utilisateur est requis.",
-                'min_length': "Au moins 3 caractères.",
-                'unique': "Ce nom d'utilisateur existe déjà."
+                'required': _("Le nom d'utilisateur est requis."),
+                'min_length': _("Au moins 3 caractères."),
+                'unique': _("Ce nom d'utilisateur existe déjà.")
             }
         }
 
     def clean_email(self):
         email = self.cleaned_data["email"]
         if User.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError("Cet email est déjà utilisé.")
+            raise forms.ValidationError(_("Cet email est déjà utilisé."))
         return email
     
     def clean_username(self):
         username = self.cleaned_data["username"]
         if User.objects.filter(username__iexact=username).exists():
-            raise forms.ValidationError("Ce nom d'utilisateur existe déjà.")
+            raise forms.ValidationError(_("Ce nom d'utilisateur existe déjà."))
         return username
     def clean_password2(self):
         password1 = self.cleaned_data.get("password1")

@@ -2,6 +2,7 @@ import logging
 
 import requests
 from django.conf import settings
+from django.utils.translation import gettext as _
 
 logger = logging.getLogger(__name__)
 
@@ -24,11 +25,11 @@ def verify_turnstile_request(request):
     if not is_turnstile_enabled():
         if settings.DEBUG:
             return True, ""
-        return False, "Configuration CAPTCHA manquante. Veuillez contacter l'administrateur."
+        return False, _("Configuration CAPTCHA manquante. Veuillez contacter l'administrateur.")
 
     token = (request.POST.get("cf-turnstile-response") or "").strip()
     if not token:
-        return False, "Veuillez valider le CAPTCHA."
+        return False, _("Veuillez valider le CAPTCHA.")
 
     verify_url = (
         getattr(settings, "TURNSTILE_VERIFY_URL", "")
@@ -45,10 +46,10 @@ def verify_turnstile_request(request):
         result = response.json()
     except Exception as exc:
         logger.warning("Erreur vérification CAPTCHA Turnstile: %s", exc)
-        return False, "Vérification CAPTCHA indisponible. Réessayez dans un instant."
+        return False, _("Vérification CAPTCHA indisponible. Réessayez dans un instant.")
 
     if result.get("success"):
         return True, ""
 
     logger.warning("CAPTCHA Turnstile invalide: %s", result.get("error-codes"))
-    return False, "Échec de validation CAPTCHA. Veuillez réessayer."
+    return False, _("Échec de validation CAPTCHA. Veuillez réessayer.")

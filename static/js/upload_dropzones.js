@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
     preview.innerHTML = `<p class="upload-preview-empty">${label}</p>`;
   };
 
-  const renderImagePreview = (preview, file, removeHandler) => {
+  const renderImagePreview = (preview, file, removeHandler, labels) => {
     preview.innerHTML = "";
     const card = document.createElement("div");
     card.className = "upload-preview-card upload-preview-image-card";
@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "upload-preview-remove";
-    remove.textContent = "Retirer";
+    remove.textContent = labels.remove;
     remove.addEventListener("click", removeHandler);
 
     card.appendChild(img);
@@ -53,10 +53,10 @@ document.addEventListener("DOMContentLoaded", function () {
     preview.appendChild(card);
   };
 
-  const renderDocsPreview = (preview, files, removeHandlerFactory) => {
+  const renderDocsPreview = (preview, files, removeHandlerFactory, labels) => {
     preview.innerHTML = "";
     if (!files.length) {
-      makePreviewEmpty(preview, "Aucun fichier sélectionné");
+      makePreviewEmpty(preview, labels.empty);
       return;
     }
 
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "upload-preview-remove";
-      remove.textContent = "Retirer";
+      remove.textContent = labels.remove;
       remove.addEventListener("click", removeHandlerFactory(index));
 
       item.appendChild(icon);
@@ -95,6 +95,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!input || !preview) return;
 
     const isMultiple = input.hasAttribute("multiple");
+    const formLabels = zone.closest("form")?.dataset || {};
+    const labels = {
+      empty: formLabels.uploadEmpty || "Aucun fichier sélectionné",
+      add: formLabels.uploadAdd || "Ajouter",
+      remove: formLabels.uploadRemove || "Retirer",
+      replace: formLabels.uploadReplace || "Remplacer",
+    };
     let currentFiles = [];
 
     const updateAction = () => {
@@ -105,18 +112,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (isMultiple) {
         if (icon) icon.textContent = "add_circle";
-        if (label) label.textContent = hasFiles ? "Ajouter" : "Ajouter";
+        if (label) label.textContent = labels.add;
         action.dataset.state = hasFiles ? "filled" : "empty";
         return;
       }
 
       if (hasFiles) {
         if (icon) icon.textContent = "edit";
-        if (label) label.textContent = "Remplacer";
+        if (label) label.textContent = labels.replace;
         action.dataset.state = "filled";
       } else {
         if (icon) icon.textContent = "add_photo_alternate";
-        if (label) label.textContent = "Ajouter";
+        if (label) label.textContent = labels.add;
         action.dataset.state = "empty";
       }
     };
@@ -133,7 +140,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const refresh = () => {
       if (!currentFiles.length) {
-        makePreviewEmpty(preview, "Aucun fichier sélectionné");
+        makePreviewEmpty(preview, labels.empty);
         updateAction();
         return;
       }
@@ -143,13 +150,13 @@ document.addEventListener("DOMContentLoaded", function () {
           currentFiles = currentFiles.filter((_, idx) => idx !== index);
           sync();
           refresh();
-        });
+        }, labels);
       } else {
         renderImagePreview(preview, currentFiles[0], () => {
           currentFiles = [];
           sync();
           refresh();
-        });
+        }, labels);
       }
       updateAction();
     };

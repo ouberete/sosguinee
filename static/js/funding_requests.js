@@ -1,8 +1,23 @@
+const fundingI18n = window.fundingI18n || {};
+
+function fundingStatusLabel(value) {
+    const labels = {
+        'En attente': fundingI18n.pending,
+        'En cours': fundingI18n.inProgress,
+        'Terminé': fundingI18n.completed,
+        'Clôturé': fundingI18n.closed,
+        'Clos': fundingI18n.closedLegacy,
+        'Collecté': fundingI18n.collected,
+    };
+    return labels[value] || value;
+}
+
 function formatCurrency(amount) {
     if (amount === null || amount === undefined || amount === '') {
         return '';
     }
-    return new Intl.NumberFormat('fr-FR', {
+    const locale = document.documentElement.lang === 'en' ? 'en-US' : 'fr-FR';
+    return new Intl.NumberFormat(locale, {
         style: 'currency',
         currency: 'GNF',
         maximumFractionDigits: 0,
@@ -80,7 +95,7 @@ function normalizeStatus(value) {
 
 function isClosedStatus(statusLabel) {
     const normalized = normalizeStatus(statusLabel);
-    return /clos|termine|cloture|trouve|resolu|retrouve/.test(normalized);
+    return /clos|termine|cloture|trouve|resolu|retrouve|closed|completed|resolved/.test(normalized);
 }
 
 function getStatusClass(statusLabel, daysRemaining, progress) {
@@ -103,15 +118,16 @@ function renderFundingCard(fundingRequest, index) {
     const statusLabel = fundingRequest.funding_request_status || 'En attente';
     const goalReached = ['En cours', 'Terminé'].includes(statusLabel)
         && Number(fundingRequest.amount_received || 0) >= Number(fundingRequest.amount || 0);
-    const displayStatusLabel = goalReached ? 'Collecté' : statusLabel;
-    const typeLabel = fundingRequest.funding_request_type_name || 'Financement';
+    const displayStatusLabel = fundingStatusLabel(goalReached ? 'Collecté' : statusLabel);
+    const rawTypeLabel = fundingRequest.funding_request_type_name || 'Financement';
+    const typeLabel = fundingI18n.types[rawTypeLabel] || rawTypeLabel;
     const daysText = (fundingRequest.days_remaining !== null && fundingRequest.days_remaining !== undefined)
-        ? `${fundingRequest.days_remaining} jours restants`
-        : 'Sans echeance';
+        ? `${fundingRequest.days_remaining} ${fundingI18n.daysRemaining}`
+        : fundingI18n.noDeadline;
     const imgSrc = fundingRequest.principal_image_url || '/static/img/default_funding.png';
-    const title = escapeHtml(fundingRequest.title || 'Demande de financement');
-    const beneficiaryName = escapeHtml(fundingRequest.beneficiary_name || 'Beneficiaire');
-    const description = escapeHtml(truncateText(fundingRequest.description_needs || 'Aucune description disponible.', 160));
+    const title = escapeHtml(fundingRequest.title || fundingI18n.request);
+    const beneficiaryName = escapeHtml(fundingRequest.beneficiary_name || fundingI18n.beneficiary);
+    const description = escapeHtml(truncateText(fundingRequest.description_needs || fundingI18n.noDescription, 160));
     const collectedAmount = formatCurrency(fundingRequest.amount_received || 0);
     const targetAmount = formatCurrency(fundingRequest.amount || 0);
     const fullUrl = `${window.location.origin}${fundingRequest.details_url}`;
@@ -119,7 +135,7 @@ function renderFundingCard(fundingRequest, index) {
     const canFund = fundingRequest.can_fund === true
         || statusLabel === 'En cours'
         || (statusLabel === 'Terminé' && goalReached);
-    const shareTitle = `Aide ${fundingRequest.beneficiary_name} - ${fundingRequest.title} - Ensemble 224`;
+    const shareTitle = `${fundingI18n.share} ${fundingRequest.beneficiary_name} - ${fundingRequest.title} - Ensemble 224`;
     const animDelay = `animation-delay: ${index * 0.07}s`;
     const statusClass = goalReached
         ? 'status-open'
@@ -127,8 +143,8 @@ function renderFundingCard(fundingRequest, index) {
     const progressClass = getProgressClass(fundingRequest.progress);
 
     const closeBtn = fundingRequest.is_creator && !isClosedStatus(displayStatusLabel)
-        ? `<button class="btn waves-effect waves-light grey darken-1 close-btn" data-public-id="${fundingRequest.public_id}" data-close-url="${fundingRequest.close_url}" onclick="return confirm('Voulez-vous vraiment cloturer cette demande de financement ?')">
-                <i class="material-icons left">check_circle</i> Cloturer
+        ? `<button class="btn waves-effect waves-light grey darken-1 close-btn" data-public-id="${fundingRequest.public_id}" data-close-url="${fundingRequest.close_url}" data-confirm="${escapeHtml(fundingI18n.closeConfirm)}">
+                <i class="material-icons left">check_circle</i> ${fundingI18n.close}
            </button>`
         : '';
 
@@ -145,7 +161,7 @@ function renderFundingCard(fundingRequest, index) {
         <div class="col s12 m6 l4 card-animate" style="${animDelay}">
             <article class="ws-card ws-funding-card" role="article" aria-labelledby="fund-title-${fundingRequest.id}">
                 <div class="ws-card-image-wrap">
-                    <a class="ws-card-image image-loading-frame" href="${fundingRequest.details_url}" aria-label="Voir ${title}">
+                    <a class="ws-card-image image-loading-frame" href="${fundingRequest.details_url}" aria-label="${fundingI18n.see} ${title}">
                         <img data-image-loading data-image-fallback="/static/img/default_funding.png" src="${imgSrc}" alt="${beneficiaryName}" loading="lazy">
                     </a>
                     <span class="ws-card-badge-type">
@@ -163,7 +179,7 @@ function renderFundingCard(fundingRequest, index) {
 
                     <div class="ws-card-amount-block">
                         <span class="ws-card-amount-big">${collectedAmount}</span>
-                        <span class="ws-card-amount-sub">collectés sur ${targetAmount}</span>
+                        <span class="ws-card-amount-sub">${fundingI18n.collectedOf} ${targetAmount}</span>
                     </div>
 
                     <div class="ws-card-progress">
@@ -171,11 +187,11 @@ function renderFundingCard(fundingRequest, index) {
                             <div class="ws-card-progress-fill ${progressClass}" style="width: ${fundingRequest.progress}%"></div>
                         </div>
                         <div class="ws-card-progress-meta">
-                            <span class="ws-card-progress-percent">${progressValue}% atteint</span>
+                            <span class="ws-card-progress-percent">${progressValue}% ${fundingI18n.reached}</span>
                             <span>${daysText}</span>
                         </div>
                         ${Number(fundingRequest.excess_amount || 0) > 0
-                            ? `<p class="funding-over-target-note">Objectif dépassé de ${formatCurrency(fundingRequest.excess_amount)} GNF</p>`
+                            ? `<p class="funding-over-target-note">${fundingI18n.exceeded} ${formatCurrency(fundingRequest.excess_amount)} GNF</p>`
                             : ''}
                     </div>
 
@@ -183,11 +199,11 @@ function renderFundingCard(fundingRequest, index) {
 
                     <div class="ws-card-action">
                         ${canFund
-                            ? `<a href="${paymentUrl}" class="btn ws-card-cta waves-effect waves-light" aria-label="Financer ${title}">
-                                 <i class="material-icons left">payments</i> Financer
+                            ? `<a href="${paymentUrl}" class="btn ws-card-cta waves-effect waves-light" aria-label="${fundingI18n.fund} ${title}">
+                                 <i class="material-icons left">payments</i> ${fundingI18n.fund}
                                </a>`
-                            : `<a id="${fundingRequest.id}-funddetails" href="${fundingRequest.details_url}" class="btn ws-card-cta ws-card-cta--secondary waves-effect" aria-label="Voir détails ${title}">
-                                 Voir détails
+                            : `<a id="${fundingRequest.id}-funddetails" href="${fundingRequest.details_url}" class="btn ws-card-cta ws-card-cta--secondary waves-effect" aria-label="${fundingI18n.details} ${title}">
+                                 ${fundingI18n.details}
                                </a>`
                         }
                     </div>
@@ -196,7 +212,7 @@ function renderFundingCard(fundingRequest, index) {
                         <div class="ws-card-publisher">
                             <div class="ws-card-publisher-avatar" aria-hidden="true">${escapeHtml(initials)}</div>
                             <div class="ws-card-publisher-info">
-                                <span class="ws-card-publisher-sub">Bénéficiaire</span>
+                                <span class="ws-card-publisher-sub">${fundingI18n.beneficiary}</span>
                                 <span class="ws-card-publisher-name">${beneficiaryName}</span>
                             </div>
                         </div>
@@ -216,14 +232,15 @@ function renderFundingCard(fundingRequest, index) {
 
 function GenerateFundingRequestList(response) {
     $('#pagination').empty();
-    $('#results-count').text(`${response.pagination.total_elements} demande(s) trouvée(s)`);
+    const total = response.pagination.total_elements;
+    $('#results-count').text(`${total} ${total === 1 ? fundingI18n.foundSingular : fundingI18n.foundPlural}`);
 
     if (response.funding_requests.length === 0) {
         $('#fundings-container').append(`
             <div class="empty-state">
                 <i class="material-icons empty-state-icon">search_off</i>
-                <h5>Aucune demande de financement a afficher</h5>
-                <p>Essayez de modifier vos filtres ou revenez plus tard.</p>
+                <h5>${fundingI18n.emptyTitle}</h5>
+                <p>${fundingI18n.emptyHint}</p>
             </div>
         `);
         $('#loader').hide();
@@ -235,13 +252,13 @@ function GenerateFundingRequestList(response) {
     });
 
     if (response.pagination.has_previous) {
-        $('#pagination').append(`<button class="btn-page btn waves-effect waves-light" data-page="${response.pagination.current_page - 1}">Precedent
+        $('#pagination').append(`<button class="btn-page btn waves-effect waves-light" data-page="${response.pagination.current_page - 1}">${fundingI18n.previous}
                                <i class="material-icons left">chevron_left</i>
                            </button>`);
     }
-    $('#pagination').append(`<span>&nbsp;&nbsp;Page ${response.pagination.current_page} sur ${response.pagination.total_pages}</span>`);
+    $('#pagination').append(`<span>&nbsp;&nbsp;${fundingI18n.page} ${response.pagination.current_page} ${fundingI18n.of} ${response.pagination.total_pages}</span>`);
     if (response.pagination.has_next) {
-        $('#pagination').append(`<button class="btn-page btn waves-effect waves-light" data-page="${response.pagination.current_page + 1}">Suivant
+        $('#pagination').append(`<button class="btn-page btn waves-effect waves-light" data-page="${response.pagination.current_page + 1}">${fundingI18n.next}
                                <i class="material-icons right">chevron_right</i>
                            </button>`);
     }
@@ -272,10 +289,10 @@ $(document).ready(function () {
                 $('#fundings-container').append(`
                     <div class="error-state">
                         <i class="material-icons error-state-icon">cloud_off</i>
-                        <h5>Erreur lors du chargement des demandes de financement</h5>
-                        <p>Verifiez votre connexion internet et reessayez.</p>
+                        <h5>${fundingI18n.loadError}</h5>
+                        <p>${fundingI18n.connectionError}</p>
                         <button class="btn waves-effect waves-light red darken-1" onclick="location.reload()">
-                            <i class="material-icons left">refresh</i> Reessayer
+                            <i class="material-icons left">refresh</i> ${fundingI18n.retry}
                         </button>
                     </div>
                 `);
@@ -335,10 +352,10 @@ $(document).ready(function () {
                 $('#fundings-container').append(`
                     <div class="error-state">
                         <i class="material-icons error-state-icon">cloud_off</i>
-                        <h5>Erreur lors du chargement des demandes de financement</h5>
-                        <p>Verifiez votre connexion internet et reessayez.</p>
+                        <h5>${fundingI18n.loadError}</h5>
+                        <p>${fundingI18n.connectionError}</p>
                         <button class="btn waves-effect waves-light red darken-1" onclick="location.reload()">
-                            <i class="material-icons left">refresh</i> Reessayer
+                            <i class="material-icons left">refresh</i> ${fundingI18n.retry}
                         </button>
                     </div>
                 `);
@@ -357,6 +374,7 @@ $(document).ready(function () {
         e.preventDefault();
         const btn = $(this);
         const closeUrl = btn.data('close-url');
+        if (!window.confirm(btn.data('confirm'))) return;
 
         $.ajax({
             url: closeUrl,
@@ -365,15 +383,15 @@ $(document).ready(function () {
                 'X-CSRFToken': $('input[name=csrfmiddlewaretoken]').val() || getCookie('csrftoken')
             },
             success: function () {
-                M.toast({ html: 'Demande cloturee avec succes.', classes: 'green' });
+                M.toast({ html: fundingI18n.closedSuccess, classes: 'green' });
                 loadFundingRequests(1);
             },
             error: function (xhr) {
-                let errorMsg = 'Erreur lors de la cloture.';
+                let errorMsg = fundingI18n.closeError;
                 if (xhr.responseJSON && xhr.responseJSON.error) {
                     errorMsg = xhr.responseJSON.error;
                 } else if (xhr.status === 403) {
-                    errorMsg = 'Vous n etes pas autorise a cloturer cette demande.';
+                    errorMsg = fundingI18n.closeForbidden;
                 }
                 M.toast({ html: errorMsg, classes: 'red' });
             }
