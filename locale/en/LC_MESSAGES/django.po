@@ -6,15 +6,11 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Ensemble 224\n"
 "Report-Msgid-Bugs-To: \n"
-<<<<<<< HEAD
-"POT-Creation-Date: 2026-11-28 20:06+0000\n"
-=======
-"POT-Creation-Date: 2026-11-27 12:59+0000\n"
->>>>>>> 624a508
+"POT-Creation-Date: 2026-11-29 13:45+0000\n"
 "PO-Revision-Date: 2026-11-27 16:03+0000\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Last-Translator: Ensemble 224 team\n"
 "Language-Team: English <LL@li.org>\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
@@ -22,16 +18,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-<<<<<<< HEAD
 #: accounts/forms.py:69
 msgid "Identifiant (Email ou nom d'utilisateur)"
 msgstr "Username or email"
 
 #: accounts/forms.py:75 accounts/forms.py:173
-#, fuzzy
-#| msgid "Mot de passe oublié"
 msgid "Mot de passe"
-msgstr "Forgot password"
+msgstr "Password"
 
 #: accounts/forms.py:96 accounts/forms.py:107
 msgid "Identifiant ou Mot de passe incorrect."
@@ -83,16 +76,12 @@ msgid "Civilité"
 msgstr "Title"
 
 #: accounts/forms.py:170
-#, fuzzy
-#| msgid "Veuillez renseigner votre email."
 msgid "Veuillez sélectionner votre civilité."
-msgstr "Please enter your email."
+msgstr "Please select your title."
 
 #: accounts/forms.py:182
-#, fuzzy
-#| msgid "Modifier le mot de passe"
 msgid "Confirmer le mot de passe"
-msgstr "Change password"
+msgstr "Confirm password"
 
 #: accounts/forms.py:189
 msgid "Entrez le même mot de passe que précédemment, pour vérification."
@@ -114,8 +103,6 @@ msgstr "This username is already taken."
 msgid "Cet email est déjà utilisé."
 msgstr "This email address is already in use."
 
-=======
->>>>>>> 624a508
 #: accounts/templates/accounts/account_created.html:4
 msgid "Compte créé"
 msgstr "Account created"
@@ -251,15 +238,6 @@ msgstr "Personal information"
 #: accounts/templates/accounts/update_profile.html:149
 msgid "Modifier mon profil"
 msgstr "Edit my profile"
-<<<<<<< HEAD
-=======
-
-#: accounts/templates/accounts/profil.html:55 page/forms.py:402
-#: page/templates/page/about.html:163
-#: page/templates/page/components/address_contact.html:6
-msgid "Email"
-msgstr "Email"
->>>>>>> 624a508
 
 #: accounts/templates/accounts/profil.html:63 django_djomy/models.py:16
 #: page/forms.py:224 page/forms.py:353 page/templates/page/about.html:170
@@ -384,13 +362,6 @@ msgstr "Or standard form"
 #: accounts/templates/accounts/signup.html:70
 msgid "Choisir votre civilité"
 msgstr "Choose your title"
-<<<<<<< HEAD
-=======
-
-#: accounts/templates/accounts/signup.html:78
-msgid "Civilité"
-msgstr "Title"
->>>>>>> 624a508
 
 #: accounts/templates/accounts/signup.html:106
 msgid "Afficher les mots de passe"
@@ -520,7 +491,7 @@ msgstr "CAPTCHA verification is unavailable. Please try again shortly."
 
 #: ensemble224/utils/captcha.py:55
 msgid "Échec de validation CAPTCHA. Veuillez réessayer."
-msgstr "CAPTCHA validation failed. Please try again."
+msgstr "CAPTCHA verification failed. Please try again."
 
 #: page/forms.py:129
 #, python-format
@@ -539,34 +510,23 @@ msgstr ""
 #, python-format
 msgid ""
 "Type de fichier non autorisé (%(extension)s). Formats autorisés: %(allowed)s."
-<<<<<<< HEAD
 msgstr "File type not allowed (%(extension)s). Allowed formats: %(allowed)s."
-=======
-msgstr ""
-"File type not allowed (%(extension)s). Allowed formats: %(allowed)s."
->>>>>>> 624a508
 
 #: page/forms.py:188
 msgid "Max. 255 characters"
 msgstr "Maximum 255 characters"
 
 #: page/forms.py:189
-#, fuzzy
-#| msgid "Inscription en cours…"
 msgid "Description des besoins"
-msgstr "Signing up…"
+msgstr "Description of needs"
 
 #: page/forms.py:193
-#, fuzzy
-#| msgid "Date de naissance"
 msgid "Date de debut"
-msgstr "Date of birth"
+msgstr "Start date"
 
 #: page/forms.py:194
-#, fuzzy
-#| msgid "Date min"
 msgid "Date de fin"
-msgstr "Min date"
+msgstr "End date"
 
 #: page/forms.py:199 page/forms.py:338
 msgid "Compresser l'image principale"
@@ -577,26 +537,20 @@ msgid "Optionnel: réduire le poids du fichier avant sauvegarde."
 msgstr "Optional: reduce the file size before saving."
 
 #: page/forms.py:214
-#, fuzzy
-#| msgid "Bénéficiaire"
 msgid "Nom du bénéficiaire"
-msgstr "Beneficiary"
+msgstr "Beneficiary name"
 
 #: page/forms.py:215
-#, fuzzy
-#| msgid "Financement"
 msgid "Type de financement"
-msgstr "Funding"
+msgstr "Funding type"
 
 #: page/forms.py:216
 msgid "Montant demandé (GNF)"
 msgstr "Requested amount (GNF)"
 
 #: page/forms.py:217
-#, fuzzy
-#| msgid "Retour à la demande"
 msgid "Titre de la demande"
-msgstr "Back to request"
+msgstr "Request title"
 
 #: page/forms.py:218 page/forms.py:354
 msgid "Région"
@@ -623,10 +577,8 @@ msgstr "Address"
 #: page/forms.py:225 page/forms.py:359
 #: page/templates/page/add_funding_request.html:48
 #: page/templates/page/add_loss_alert.html:48
-#, fuzzy
-#| msgid "Email principal"
 msgid "Image principale"
-msgstr "Main email"
+msgstr "Main image"
 
 #: page/forms.py:280 page/forms.py:281
 msgid "La date de fin doit être supérieure à la date de début."
@@ -637,12 +589,7 @@ msgstr "The end date must be after the start date."
 msgid ""
 "Image principale non autorisée (%(extension)s). Formats autorisés: "
 "%(allowed)s."
-<<<<<<< HEAD
 msgstr "Main image not allowed (%(extension)s). Allowed formats: %(allowed)s."
-=======
-msgstr ""
-"Main image not allowed (%(extension)s). Allowed formats: %(allowed)s."
->>>>>>> 624a508
 
 #: page/forms.py:305 page/forms.py:430
 msgid "Le fichier image principal semble corrompu ou invalide."
@@ -657,22 +604,16 @@ msgstr ""
 "Main image must be less than %(max_size)s. Current size: %(current_size)s."
 
 #: page/forms.py:331
-#, fuzzy
-#| msgid "Type d'alerte"
 msgid "Heure d'alerte"
-msgstr "Alert type"
+msgstr "Alert time"
 
 #: page/forms.py:332
-#, fuzzy
-#| msgid "Type d'alerte"
 msgid "Date d'alerte"
-msgstr "Alert type"
+msgstr "Alert date"
 
 #: page/forms.py:333
-#, fuzzy
-#| msgid "Inscription"
 msgid "Description"
-msgstr "Sign up"
+msgstr "Description"
 
 #: page/forms.py:351 page/templates/page/loss_alerts.html:37
 msgid "Type d'alerte"
@@ -682,15 +623,7 @@ msgstr "Alert type"
 msgid "Veuillez renseigner votre nom."
 msgstr "Please enter your name."
 
-<<<<<<< HEAD
 #: page/forms.py:458
-=======
-#: page/forms.py:401
-msgid "Nom"
-msgstr "Name"
-
-#: page/forms.py:402
->>>>>>> 624a508
 msgid "Veuillez renseigner votre email."
 msgstr "Please enter your email."
 
@@ -789,12 +722,7 @@ msgstr "Visibility"
 #: page/templates/page/about.html:59
 msgid ""
 "Rendre les alertes et les besoins visibles rapidement auprès du bon public."
-<<<<<<< HEAD
 msgstr "Make alerts and needs visible quickly to the right audience."
-=======
-msgstr ""
-"Make alerts and needs visible quickly to the right audience."
->>>>>>> 624a508
 
 #: page/templates/page/about.html:65
 msgid "Confiance"
@@ -803,12 +731,7 @@ msgstr "Trust"
 #: page/templates/page/about.html:66
 msgid ""
 "Favoriser des informations mieux structurées et des parcours plus clairs."
-<<<<<<< HEAD
 msgstr "Promote better-structured information and clearer user journeys."
-=======
-msgstr ""
-"Promote better-structured information and clearer user journeys."
->>>>>>> 624a508
 
 #: page/templates/page/about.html:72
 msgid "Solidarité"
@@ -817,12 +740,7 @@ msgstr "Solidarity"
 #: page/templates/page/about.html:73
 msgid ""
 "Faciliter l'engagement des particuliers, des proches et des partenaires."
-<<<<<<< HEAD
 msgstr "Facilitate engagement from individuals, loved ones, and partners."
-=======
-msgstr ""
-"Facilitate engagement from individuals, loved ones, and partners."
->>>>>>> 624a508
 
 #: page/templates/page/about.html:79
 msgid "Respect"
@@ -830,12 +748,7 @@ msgstr "Respect"
 
 #: page/templates/page/about.html:80
 msgid "Traiter les informations personnelles avec prudence et responsabilité."
-<<<<<<< HEAD
 msgstr "Handle personal information with care and responsibility."
-=======
-msgstr ""
-"Handle personal information with care and responsibility."
->>>>>>> 624a508
 
 #: page/templates/page/about.html:88
 msgid "Fonctionnement"
@@ -848,12 +761,7 @@ msgstr "How the platform works"
 #: page/templates/page/about.html:90
 msgid ""
 "Un parcours simple, pensé pour passer plus vite de l'information à l'action."
-<<<<<<< HEAD
 msgstr "A simple flow designed to move faster from information to action."
-=======
-msgstr ""
-"A simple flow designed to move faster from information to action."
->>>>>>> 624a508
 
 #: page/templates/page/about.html:97
 msgid "Publier"
@@ -874,12 +782,7 @@ msgstr "Share"
 msgid ""
 "La communauté peut relayer, consulter et diffuser les informations "
 "importantes."
-<<<<<<< HEAD
 msgstr "The community can relay, view, and spread important information."
-=======
-msgstr ""
-"The community can relay, view, and spread important information."
->>>>>>> 624a508
 
 #: page/templates/page/about.html:111
 msgid "Mobiliser"
@@ -971,15 +874,6 @@ msgid ""
 msgstr ""
 "For a question, partnership, or information request, several channels are "
 "available."
-<<<<<<< HEAD
-=======
-
-#: page/templates/page/about.html:177
-#: page/templates/page/components/address_contact.html:8
-#: page/templates/page/contact.html:58
-msgid "Adresse"
-msgstr "Address"
->>>>>>> 624a508
 
 #: page/templates/page/about.html:178
 #: page/templates/page/components/address_contact.html:8
@@ -995,27 +889,20 @@ msgstr "Contact us"
 #: page/templates/page/help_policy/help_support.html:53
 msgid "Signaler une alerte"
 msgstr "Report an alert"
-<<<<<<< HEAD
 
 #: page/templates/page/add_funding_request.html:5
-#, fuzzy
-#| msgid "Comment ajouter une demande de financement ?"
 msgid "Ajouter une demande de financement"
-msgstr "How do I add a funding request?"
+msgstr "Add a funding request"
 
 #: page/templates/page/add_funding_request.html:7
 msgid ""
 "Soumettez une nouvelle demande de financement sur Ensemble 224 pour des "
 "soins médicaux, une campagne religieuse ou communautaire."
-msgstr ""
-"Submit a new funding request on Ensemble 224 for medical care or a religious "
-"or community campaign."
+msgstr "Submit a new funding request on Ensemble 224 for medical care or a religious or community campaign."
 
 #: page/templates/page/add_funding_request.html:15
-#, fuzzy
-#| msgid "Confirmation ajout demande de financement"
 msgid "Formulaire d'ajout de demande de financement"
-msgstr "Funding request submission confirmation"
+msgstr "Funding request form"
 
 #: page/templates/page/add_funding_request.html:16
 #: page/templates/page/add_loss_alert.html:16
@@ -1075,62 +962,41 @@ msgid ""
 msgstr "Up to 5 files (PDF, JPG, JPEG, PNG, WEBP, AVIF), maximum 1 MB each."
 
 #: page/templates/page/add_funding_request.html:112
-#, fuzzy
-#| msgid "Retour à la demande"
 msgid "Soumettre la demande"
-msgstr "Back to request"
+msgstr "Submit request"
 
 #: page/templates/page/add_funding_request.html:114
-#, fuzzy
-#| msgid "Ajouter une demande"
 msgid "Ajouter la demande"
-msgstr "Add a request"
+msgstr "Add request"
 
 #: page/templates/page/add_funding_request.html:118
-#, fuzzy
-#| msgid "Envoi de votre message en cours. Veuillez patienter…"
 msgid "Envoi de votre demande en cours. Veuillez patienter…"
-msgstr "Sending your message. Please wait…"
+msgstr "Submitting your request. Please wait…"
 
 #: page/templates/page/add_loss_alert.html:5 page/templates/page/index.html:155
 msgid "Ajouter une alerte"
 msgstr "Add an alert"
 
 #: page/templates/page/add_loss_alert.html:7
-#, fuzzy
-#| msgid ""
-#| "Consultez et filtrez les alertes de perte de biens et de proches sur "
-#| "Ensemble 224."
 msgid ""
 "Ajoutez une nouvelle alerte de perte de bien ou de proche sur Ensemble 224."
-msgstr ""
-"Browse and filter alerts for lost items and loved ones on Ensemble 224."
+msgstr "Create a new alert for a lost item or missing person on Ensemble 224."
 
 #: page/templates/page/add_loss_alert.html:15
-#, fuzzy
-#| msgid "Confirmation ajout alerte"
 msgid "Formulaire d'ajout d'alerte"
-msgstr "Alert submission confirmation"
+msgstr "Add a loss alert"
 
 #: page/templates/page/add_loss_alert.html:112
-#, fuzzy
-#| msgid "Ajouter une alerte"
 msgid "Soumettre l’alerte"
-msgstr "Add an alert"
+msgstr "Submit alert"
 
 #: page/templates/page/add_loss_alert.html:114
-#, fuzzy
-#| msgid "Ajouter une alerte"
 msgid "Ajouter l'alerte"
-msgstr "Add an alert"
+msgstr "Add alert"
 
 #: page/templates/page/add_loss_alert.html:118
-#, fuzzy
-#| msgid "Envoi de votre message en cours. Veuillez patienter…"
 msgid "Envoi de votre alerte en cours. Veuillez patienter…"
-msgstr "Sending your message. Please wait…"
-=======
->>>>>>> 624a508
+msgstr "Submitting your alert. Please wait…"
 
 #: page/templates/page/components/address_contact.html:3
 msgid "Besoin d'aide ou d'assistance ?"
@@ -1140,12 +1006,7 @@ msgstr "Need help or assistance?"
 msgid ""
 "Notre équipe est à votre écoute pour vous orienter et répondre à vos "
 "questions :"
-<<<<<<< HEAD
 msgstr "Our team is here to guide you and answer your questions:"
-=======
-msgstr ""
-"Our team is here to guide you and answer your questions:"
->>>>>>> 624a508
 
 #: page/templates/page/components/footer.html:10
 msgid ""
@@ -1350,12 +1211,7 @@ msgstr "Unable to record donation."
 msgid ""
 "Une erreur est survenue lors de l'enregistrement de votre don. Veuillez "
 "réessayer."
-<<<<<<< HEAD
 msgstr "An error occurred while recording your donation. Please try again."
-=======
-msgstr ""
-"An error occurred while recording your donation. Please try again."
->>>>>>> 624a508
 
 #: page/templates/page/confirmation_page/confirmation_donation_payment.html:36
 msgid "Faire un autre don"
@@ -1384,12 +1240,7 @@ msgstr "Unable to add request."
 msgid ""
 "Une erreur est survenue lors de l'enregistrement de votre demande. Veuillez "
 "réessayer."
-<<<<<<< HEAD
 msgstr "An error occurred while recording your request. Please try again."
-=======
-msgstr ""
-"An error occurred while recording your request. Please try again."
->>>>>>> 624a508
 
 #: page/templates/page/confirmation_page/confirmation_funding_request_added.html:36
 msgid "Voir les demandes"
@@ -1419,12 +1270,7 @@ msgstr "Unable to add alert."
 msgid ""
 "Une erreur est survenue lors de l'enregistrement de votre alerte. Veuillez "
 "réessayer."
-<<<<<<< HEAD
 msgstr "An error occurred while recording your alert. Please try again."
-=======
-msgstr ""
-"An error occurred while recording your alert. Please try again."
->>>>>>> 624a508
 
 #: page/templates/page/confirmation_page/confirmation_loss_alert_added.html:36
 msgid "Voir les alertes"
@@ -1503,13 +1349,8 @@ msgid ""
 "Nous répondons aux questions liées aux alertes, aux financements solidaires, "
 "aux signalements sensibles et aux collaborations avec la plateforme."
 msgstr ""
-<<<<<<< HEAD
 "We answer questions regarding alerts, solidarity funding, sensitive reports, "
 "and collaborations with the platform."
-=======
-"We answer questions regarding alerts, solidarity funding, sensitive "
-"reports, and collaborations with the platform."
->>>>>>> 624a508
 
 #: page/templates/page/contact.html:40
 msgid "Email principal"
@@ -1518,32 +1359,17 @@ msgstr "Main email"
 #: page/templates/page/contact.html:42
 msgid ""
 "Pour les demandes générales, les questions techniques et les retours d'usage."
-<<<<<<< HEAD
 msgstr "For general inquiries, technical questions, and usage feedback."
 
 #: page/templates/page/contact.html:51
 msgid "Pour un premier contact rapide ou un besoin d'orientation urgente."
 msgstr "For a quick initial contact or urgent guidance."
-=======
-msgstr ""
-"For general inquiries, technical questions, and usage feedback."
-
-#: page/templates/page/contact.html:51
-msgid "Pour un premier contact rapide ou un besoin d'orientation urgente."
-msgstr ""
-"For a quick initial contact or urgent guidance."
->>>>>>> 624a508
 
 #: page/templates/page/contact.html:60
 msgid ""
 "Nous privilégions le contact numérique pour accélérer le traitement des "
 "demandes."
-<<<<<<< HEAD
 msgstr "We prioritize digital contact to speed up request processing."
-=======
-msgstr ""
-"We prioritize digital contact to speed up request processing."
->>>>>>> 624a508
 
 #: page/templates/page/contact.html:69
 msgid "Ce que vous pouvez nous écrire"
@@ -1789,58 +1615,41 @@ msgstr "Click to open preview"
 #: page/templates/page/loss_alert_details.html:193
 msgid "Aperçu"
 msgstr "Preview"
-<<<<<<< HEAD
 
 #: page/templates/page/funding_requests.html:6
 #: page/templates/page/funding_requests.html:9
 #: page/templates/page/funding_requests.html:26
 #: page/templates/page/funding_requests.html:87
-#, fuzzy
-#| msgid "Demander un Financement"
 msgid "Demandes de financement"
-msgstr "Request Funding"
+msgstr "Funding requests"
 
 #: page/templates/page/funding_requests.html:8
-#, fuzzy
-#| msgid ""
-#| "Consultez et filtrez les alertes de perte de biens et de proches sur "
-#| "Ensemble 224."
 msgid ""
 "Consultez et filtrez les demandes de financement solidaires sur Ensemble 224."
-msgstr ""
-"Browse and filter alerts for lost items and loved ones on Ensemble 224."
+msgstr "Browse and filter solidarity funding requests on Ensemble 224."
 
 #: page/templates/page/funding_requests.html:10
 msgid ""
 "Filtrez les demandes de financement par bénéficiaire, montant, date, statut "
 "et type."
-msgstr ""
-"Filter funding requests by beneficiary, amount, date, status, and type."
+msgstr "Filter funding requests by beneficiary, amount, date, status, and type."
 
 #: page/templates/page/funding_requests.html:19
-#, fuzzy
-#| msgid "Bannière alertes"
 msgid "Bannière financement"
-msgstr "Alerts banner"
+msgstr "Funding banner"
 
 #: page/templates/page/funding_requests.html:21
-#, fuzzy
-#| msgid "Solidarité"
 msgid "Solidarité Guinée"
-msgstr "Solidarity"
+msgstr "Solidarity in Guinea"
 
 #: page/templates/page/funding_requests.html:27
-#, fuzzy
-#| msgid "Filtrez et explorez les alertes de perte de biens ou proches."
 msgid ""
 "Filtrez et explorez les demandes de solidarité médicale et communautaire."
-msgstr "Filter and explore alerts for lost items or loved ones."
+msgstr "Browse medical and community funding requests."
 
 #: page/templates/page/funding_requests.html:34
-#, fuzzy
-#| msgid "Voir les demandes"
 msgid "Filtrer les demandes"
-msgstr "View requests"
+msgstr "Filter requests"
 
 #: page/templates/page/funding_requests.html:38
 #: page/templates/page/funding_requests.html:131
@@ -1857,16 +1666,12 @@ msgid "Montant max (GNF)"
 msgstr "Maximum amount (GNF)"
 
 #: page/templates/page/funding_requests.html:50
-#, fuzzy
-#| msgid "Date de Création"
 msgid "Date début"
-msgstr "Creation Date"
+msgstr "Start date"
 
 #: page/templates/page/funding_requests.html:54
-#, fuzzy
-#| msgid "Date min"
 msgid "Date fin"
-msgstr "Min date"
+msgstr "End date"
 
 #: page/templates/page/funding_requests.html:58
 #: page/templates/page/loss_alerts.html:39
@@ -1874,16 +1679,12 @@ msgid "Tous les statuts"
 msgstr "All statuses"
 
 #: page/templates/page/funding_requests.html:67
-#, fuzzy
-#| msgid "Tous les types d'alerte"
 msgid "Tous les types"
-msgstr "All alert types"
+msgstr "All types"
 
 #: page/templates/page/funding_requests.html:72
-#, fuzzy
-#| msgid "Financement"
 msgid "Type financement"
-msgstr "Funding"
+msgstr "Funding type"
 
 #: page/templates/page/funding_requests.html:76
 #: page/templates/page/loss_alerts.html:54
@@ -1898,17 +1699,13 @@ msgstr "Reset"
 #: page/templates/page/funding_requests.html:112
 #: page/templates/page/loss_alerts.html:84
 #: page/templates/page/loss_alerts.html:100
-#, fuzzy
-#| msgid "atteint"
 msgid "En attente"
-msgstr "reached"
+msgstr "Pending"
 
 #: page/templates/page/funding_requests.html:113
 #: page/templates/page/loss_alerts.html:85
-#, fuzzy
-#| msgid "Envoi en cours…"
 msgid "En cours"
-msgstr "Sending…"
+msgstr "In progress"
 
 #: page/templates/page/funding_requests.html:114
 msgid "Terminé"
@@ -1920,10 +1717,8 @@ msgid "Collecté"
 msgstr "Raised"
 
 #: page/templates/page/funding_requests.html:116
-#, fuzzy
-#| msgid "Clôturer"
 msgid "Clôturé"
-msgstr "Close"
+msgstr "Closed"
 
 #: page/templates/page/funding_requests.html:117
 #: page/templates/page/loss_alerts.html:89
@@ -1940,19 +1735,15 @@ msgstr "Humanitarian support"
 
 #: page/templates/page/funding_requests.html:121
 msgid "Éducation / scolarité"
-msgstr "Education / school fees"
+msgstr "Education / schooling"
 
 #: page/templates/page/funding_requests.html:122
-#, fuzzy
-#| msgid "Fonctionnement"
 msgid "Reconstruction / logement"
-msgstr "How it works"
+msgstr "Reconstruction / housing"
 
 #: page/templates/page/funding_requests.html:123
-#, fuzzy
-#| msgid "Appui aux collectes solidaires"
 msgid "Appui aux sinistrés"
-msgstr "Support for solidarity campaigns"
+msgstr "Support for disaster victims"
 
 #: page/templates/page/funding_requests.html:124
 msgid "Activité génératrice de revenus"
@@ -1968,10 +1759,8 @@ msgid "Sans échéance"
 msgstr "No deadline"
 
 #: page/templates/page/funding_requests.html:130
-#, fuzzy
-#| msgid "Demander un Financement"
 msgid "Demande de financement"
-msgstr "Request Funding"
+msgstr "Funding request"
 
 #: page/templates/page/funding_requests.html:132
 msgid "Aucune description disponible."
@@ -2020,10 +1809,8 @@ msgid "demandes trouvées"
 msgstr "requests found"
 
 #: page/templates/page/funding_requests.html:144
-#, fuzzy
-#| msgid "Aucune demande de financement pour le moment"
 msgid "Aucune demande de financement à afficher"
-msgstr "No funding requests at the moment"
+msgstr "No funding requests to display"
 
 #: page/templates/page/funding_requests.html:145
 #: page/templates/page/loss_alerts.html:116
@@ -2041,10 +1828,8 @@ msgid "sur"
 msgstr "of"
 
 #: page/templates/page/funding_requests.html:150
-#, fuzzy
-#| msgid "Question sur une alerte ou une demande de financement"
 msgid "Erreur lors du chargement des demandes de financement"
-msgstr "Question about an alert or a funding request"
+msgstr "Error loading funding requests"
 
 #: page/templates/page/funding_requests.html:151
 #: page/templates/page/loss_alerts.html:122
@@ -2057,23 +1842,17 @@ msgid "Réessayer"
 msgstr "Try again"
 
 #: page/templates/page/funding_requests.html:153
-#, fuzzy
-#| msgid "Demande de financement ajoutée avec succès !"
 msgid "Demande clôturée avec succès."
-msgstr "Funding request added successfully!"
+msgstr "Funding request closed successfully."
 
 #: page/templates/page/funding_requests.html:154
 #: page/templates/page/loss_alerts.html:125
-#, fuzzy
-#| msgid "Confirmer la clôture"
 msgid "Erreur lors de la clôture."
-msgstr "Confirm closure"
+msgstr "Error closing the request."
 
 #: page/templates/page/funding_requests.html:155
 msgid "Vous n’êtes pas autorisé à clôturer cette demande."
 msgstr "You are not authorized to close this request."
-=======
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/help_support.html:4
 msgid "Centre d'Aide & Support"
@@ -2085,13 +1864,8 @@ msgid ""
 "alertes de perte, personnes retrouvées, demandes de financement, dons et "
 "paiements sécurisés."
 msgstr ""
-<<<<<<< HEAD
 "Find answers to your questions about using Ensemble 224: loss alerts, found "
 "people, funding requests, donations, and secure payments."
-=======
-"Find answers to your questions about using Ensemble 224: loss alerts, "
-"found people, funding requests, donations, and secure payments."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/help_support.html:8
 msgid "Aide & Support - Ensemble 224"
@@ -2127,12 +1901,7 @@ msgstr "Loss alerts"
 msgid ""
 "Signalez la disparition d'un proche ou d'un objet précieux pour mobiliser la "
 "communauté."
-<<<<<<< HEAD
 msgstr "Report a missing loved one or valuable item to mobilize the community."
-=======
-msgstr ""
-"Report a missing loved one or valuable item to mobilize the community."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/help_support.html:64
 msgid "Financement solidaire"
@@ -2158,12 +1927,7 @@ msgstr "Support a cause"
 msgid ""
 "Contribuez par Orange Money, MTN MoMo ou carte bancaire de façon 100%% "
 "sécurisée."
-<<<<<<< HEAD
 msgstr "Contribute via Orange Money, MTN MoMo, or bank card 100%% securely."
-=======
-msgstr ""
-"Contribute via Orange Money, MTN MoMo, or bank card 100%% securely."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/help_support.html:81
 msgid "Voir les collectes"
@@ -2194,12 +1958,7 @@ msgstr "To publish a report:"
 msgid ""
 "Rendez-vous sur la page <a href=\"%(add_alert_url)s\">Signaler une alerte</"
 "a>."
-<<<<<<< HEAD
 msgstr "Go to the <a href=\"%(add_alert_url)s\">Report an alert</a> page."
-=======
-msgstr ""
-"Go to the <a href=\"%(add_alert_url)s\">Report an alert</a> page."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/help_support.html:111
 msgid ""
@@ -2237,13 +1996,8 @@ msgid ""
 "tous les détails confidentiels (ex. : gardez un élément d'identification "
 "pour vérifier le propriétaire légitime)."
 msgstr ""
-<<<<<<< HEAD
 "If you found an item or took in a lost person, you can also publish an alert "
 "by selecting the appropriate category (Found) via the reporting form. "
-=======
-"If you found an item or took in a lost person, you can also publish an "
-"alert by selecting the appropriate category (Found) via the reporting form. "
->>>>>>> 624a508
 "Describe the item without revealing all confidential details (e.g., keep an "
 "identifying detail to verify the rightful owner)."
 
@@ -2259,14 +2013,9 @@ msgid ""
 "d'éviter que des recherches inutiles ne continuent."
 msgstr ""
 "Log in to your account and go to your alert page or your profile. As soon as "
-<<<<<<< HEAD
 "the person or item is found, click <strong>“Mark as resolved / Close”</"
 "strong> to inform the community and prevent unnecessary searches from "
 "continuing."
-=======
-"the person or item is found, click <strong>“Mark as resolved / Close”</strong> "
-"to inform the community and prevent unnecessary searches from continuing."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/help_support.html:147
 msgid "2. Demandes de financement solidaire"
@@ -2298,13 +2047,8 @@ msgid ""
 "Téléversez une image principale ainsi que les justificatifs nécessaires "
 "(pièce d'identité et certificat médical ou attestation)."
 msgstr ""
-<<<<<<< HEAD
 "Upload a main image as well as required supporting documents (ID document "
 "and medical certificate or official statement)."
-=======
-"Upload a main image as well as required supporting documents (ID document and "
-"medical certificate or official statement)."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/help_support.html:161
 msgid ""
@@ -2327,13 +2071,8 @@ msgid ""
 "donateurs."
 msgstr ""
 "To protect donors' generosity and prevent identity theft or scams, every "
-<<<<<<< HEAD
 "solidarity request undergoes an anti-fraud check (valid ID document, medical/"
 "community file). This ensures maximum trust for donors."
-=======
-"solidarity request undergoes an anti-fraud check (valid ID document, "
-"medical/community file). This ensures maximum trust for donors."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/help_support.html:180
 msgid "Que signifie le statut « Entièrement financé » ou « Collecté » ?"
@@ -2428,12 +2167,7 @@ msgstr "4. Safety, Return & Arbitration"
 #: page/templates/page/help_policy/help_support.html:249
 msgid ""
 "Pourquoi l'arbitrage légal ou l'intervention des autorités est-il mentionné ?"
-<<<<<<< HEAD
 msgstr "Why is legal arbitration or authority involvement mentioned?"
-=======
-msgstr ""
-"Why is legal arbitration or authority involvement mentioned?"
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/help_support.html:254
 msgid ""
@@ -2511,17 +2245,10 @@ msgid ""
 "soutenez une cause ou sollicitez un financement."
 msgstr ""
 "At <strong>Ensemble 224</strong>, we place top priority on protecting your "
-<<<<<<< HEAD
 "privacy, confidentiality, and the security of your personal information. "
 "This policy details our civic platform's commitments regarding the "
 "collection, processing, and preservation of your data when you report an "
 "alert, support a cause, or request funding."
-=======
-"privacy, confidentiality, and the security of your personal information. This "
-"policy details our civic platform's commitments regarding the collection, "
-"processing, and preservation of your data when you report an alert, support a "
-"cause, or request funding."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/policy_privacy.html:55
 msgid "Cadre juridique et Responsable du traitement"
@@ -2666,12 +2393,7 @@ msgstr ""
 #: page/templates/page/help_policy/policy_privacy.html:103
 msgid ""
 "Notification par email ou SMS concernant l'état d'avancement des démarches."
-<<<<<<< HEAD
 msgstr "Email or SMS notifications regarding the progress of requests."
-=======
-msgstr ""
-"Email or SMS notifications regarding the progress of requests."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/policy_privacy.html:110
 msgid "Paiements sécurisés et absence de conservation des données bancaires"
@@ -2684,15 +2406,9 @@ msgid ""
 "(opérant avec Orange Money Guinée, MTN Mobile Money et cartes bancaires)."
 msgstr ""
 "The security of your contributions is at the heart of our priorities. "
-<<<<<<< HEAD
 "Ensemble 224 uses the certified payment infrastructure <strong>Djomy Africa</"
 "strong> (operating with Orange Money Guinea, MTN Mobile Money, and bank "
 "cards)."
-=======
-"Ensemble 224 uses the certified payment infrastructure <strong>Djomy "
-"Africa</strong> (operating with Orange Money Guinea, MTN Mobile Money, and "
-"bank cards)."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/policy_privacy.html:118
 msgid "Règle absolue :"
@@ -3028,13 +2744,8 @@ msgid ""
 "darken-2 font-weight-bold\">Politique de confidentialité</a>."
 msgstr ""
 "The processing of your personal data is subject to Guinean legislation (Law "
-<<<<<<< HEAD
 "L/2016/037/AN) and GDPR rules, as detailed in our <a href=\"%(policy_url)s\" "
 "class=\"blue-text text-darken-2 font-weight-bold\">Privacy Policy</a>."
-=======
-"L/2016/037/AN) and GDPR rules, as detailed in our <a href=\"%(policy_url)s"
-"\" class=\"blue-text text-darken-2 font-weight-bold\">Privacy Policy</a>."
->>>>>>> 624a508
 
 #: page/templates/page/help_policy/terms.html:76
 msgid "Disponibilité et maintenance du service"
@@ -3064,13 +2775,8 @@ msgid ""
 "visite."
 msgstr ""
 "Ensemble 224 may update these terms at any time. Users will be notified of "
-<<<<<<< HEAD
 "any major changes. The version in effect is the one published on this page "
 "on the date of your visit."
-=======
-"any major changes. The version in effect is the one published on this page on "
-"the date of your visit."
->>>>>>> 624a508
 
 #: page/templates/page/index.html:19
 msgid "Ensemble 224 : Ensemble, bâtissons l'espoir"
@@ -3079,12 +2785,7 @@ msgstr "Ensemble 224: Together, let's build hope"
 #: page/templates/page/index.html:20
 msgid ""
 "Votre plateforme pour les alertes de perte et le soutien aux maladies graves."
-<<<<<<< HEAD
 msgstr "Your platform for loss alerts and support for serious illnesses."
-=======
-msgstr ""
-"Your platform for loss alerts and support for serious illnesses."
->>>>>>> 624a508
 
 #: page/templates/page/index.html:23
 msgid "Signaler une Alerte"
@@ -3189,13 +2890,6 @@ msgstr "No alerts at the moment"
 #: page/templates/page/index.html:154
 msgid "Cliquez sur Ajouter une alerte pour en créer une nouvelle."
 msgstr "Click Add an alert to create a new one."
-<<<<<<< HEAD
-=======
-
-#: page/templates/page/index.html:155
-msgid "Ajouter une alerte"
-msgstr "Add an alert"
->>>>>>> 624a508
 
 #: page/templates/page/index.html:164
 msgid "Demandes de Financement Récentes"
@@ -3204,37 +2898,6 @@ msgstr "Recent Funding Requests"
 #: page/templates/page/index.html:170
 msgid "Voir le projet"
 msgstr "View project"
-<<<<<<< HEAD
-=======
-
-#: page/templates/page/index.html:177
-msgid "Collecté"
-msgstr "Raised"
-
-#: page/templates/page/index.html:188
-msgid "collectés sur"
-msgstr "raised of"
-
-#: page/templates/page/index.html:196
-msgid "atteint"
-msgstr "reached"
-
-#: page/templates/page/index.html:197
-msgid "Sans échéance"
-msgstr "No deadline"
-
-#: page/templates/page/index.html:210 page/templates/page/index.html:211
-msgid "Financer"
-msgstr "Fund"
-
-#: page/templates/page/index.html:214 page/templates/page/index.html:215
-msgid "Voir détails"
-msgstr "View details"
-
-#: page/templates/page/index.html:226
-msgid "Bénéficiaire"
-msgstr "Beneficiary"
->>>>>>> 624a508
 
 #: page/templates/page/index.html:245
 msgid "Voir toutes les demandes"
@@ -3258,7 +2921,7 @@ msgstr "Support our cause"
 
 #: page/templates/page/index.html:264
 msgid ""
-"Faites un don pour nous aider à\u00a0atteindre nos objectifs et transformer plus "
+"Faites un don pour nous aider à atteindre nos objectifs et transformer plus "
 "de vies en Guinée."
 msgstr ""
 "Make a donation to help us reach our goals and transform more lives in "
@@ -3278,12 +2941,7 @@ msgstr ""
 #: page/templates/page/loss_alerts.html:10
 msgid ""
 "Filtrez par type, statut, nom et dates pour retrouver rapidement une alerte."
-<<<<<<< HEAD
 msgstr "Filter by type, status, name, and dates to quickly find an alert."
-=======
-msgstr ""
-"Filter by type, status, name, and dates to quickly find an alert."
->>>>>>> 624a508
 
 #: page/templates/page/loss_alerts.html:18
 msgid "Bannière alertes"
@@ -3308,17 +2966,6 @@ msgstr "Filter alerts"
 #: page/templates/page/loss_alerts.html:33
 msgid "Tous les types d'alerte"
 msgstr "All alert types"
-<<<<<<< HEAD
-=======
-
-#: page/templates/page/loss_alerts.html:37
-msgid "Type d'alerte"
-msgstr "Alert type"
-
-#: page/templates/page/loss_alerts.html:39
-msgid "Tous les statuts"
-msgstr "All statuses"
->>>>>>> 624a508
 
 #: page/templates/page/loss_alerts.html:45
 msgid "Nom (personne ou bien)"
@@ -3331,32 +2978,18 @@ msgstr "Min date"
 #: page/templates/page/loss_alerts.html:51
 msgid "Date max"
 msgstr "Max date"
-<<<<<<< HEAD
-=======
-
-#: page/templates/page/loss_alerts.html:54
-msgid "Appliquer"
-msgstr "Apply"
-
-#: page/templates/page/loss_alerts.html:58
-msgid "Réinitialiser"
-msgstr "Reset"
->>>>>>> 624a508
 
 #: page/templates/page/loss_alerts.html:62
 msgid "Liste des Alertes"
 msgstr "Alerts List"
-<<<<<<< HEAD
 
 #: page/templates/page/loss_alerts.html:86
 msgid "Trouvé"
 msgstr "Found"
 
 #: page/templates/page/loss_alerts.html:87
-#, fuzzy
-#| msgid "demande trouvée"
 msgid "Retrouvé"
-msgstr "request found"
+msgstr "Found"
 
 #: page/templates/page/loss_alerts.html:88
 msgid "Résolu"
@@ -3371,16 +3004,12 @@ msgid "Enfant disparu"
 msgstr "Missing child"
 
 #: page/templates/page/loss_alerts.html:94
-#, fuzzy
-#| msgid "Documents supplémentaires"
 msgid "Document perdu"
-msgstr "Additional documents"
+msgstr "Lost document"
 
 #: page/templates/page/loss_alerts.html:95
-#, fuzzy
-#| msgid "Téléphone"
 msgid "Téléphone perdu"
-msgstr "Phone"
+msgstr "Lost phone"
 
 #: page/templates/page/loss_alerts.html:96
 msgid "Véhicule disparu"
@@ -3391,85 +3020,61 @@ msgid "Objet précieux perdu"
 msgstr "Lost valuable item"
 
 #: page/templates/page/loss_alerts.html:98
-#, fuzzy
-#| msgid "Ajouter une alerte"
 msgid "Autre perte"
-msgstr "Add an alert"
+msgstr "Other loss"
 
 #: page/templates/page/loss_alerts.html:101
-#, fuzzy
-#| msgid "Alertes"
 msgid "Alerte"
-msgstr "Alerts"
+msgstr "Alert"
 
 #: page/templates/page/loss_alerts.html:102
 #: page/templates/page/loss_alerts.html:112
-#, fuzzy
-#| msgid "Alertes de perte"
 msgid "Alerte de perte"
-msgstr "Loss alerts"
+msgstr "Loss alert"
 
 #: page/templates/page/loss_alerts.html:103
 msgid "Signalement en attente de détails complémentaires."
-msgstr "Report awaiting further details."
+msgstr "Report pending further details."
 
 #: page/templates/page/loss_alerts.html:104
 msgid "Lieu non précisé"
 msgstr "Location not specified"
 
 #: page/templates/page/loss_alerts.html:105
-#, fuzzy
-#| msgid "Date min"
 msgid "Date inconnue"
-msgstr "Min date"
+msgstr "Unknown date"
 
 #: page/templates/page/loss_alerts.html:106
 msgid "Heure non précisée"
 msgstr "Time not specified"
 
 #: page/templates/page/loss_alerts.html:111
-#, fuzzy
-#| msgid "Voir l alerte"
 msgid "Voir l’alerte"
 msgstr "View alert"
 
 #: page/templates/page/loss_alerts.html:113
-#, fuzzy
-#| msgid "demande trouvée"
 msgid "alerte trouvée"
-msgstr "request found"
+msgstr "alert found"
 
 #: page/templates/page/loss_alerts.html:114
-#, fuzzy
-#| msgid "demandes trouvées"
 msgid "alertes trouvées"
-msgstr "requests found"
+msgstr "alerts found"
 
 #: page/templates/page/loss_alerts.html:115
-#, fuzzy
-#| msgid "Aucune demande de financement pour le moment"
 msgid "Aucune alerte à afficher"
-msgstr "No funding requests at the moment"
+msgstr "No alerts to display"
 
 #: page/templates/page/loss_alerts.html:121
-#, fuzzy
-#| msgid "Question sur une alerte ou une demande de financement"
 msgid "Erreur lors du chargement des alertes"
-msgstr "Question about an alert or a funding request"
+msgstr "Error loading alerts"
 
 #: page/templates/page/loss_alerts.html:124
-#, fuzzy
-#| msgid "Demande de financement ajoutée avec succès !"
 msgid "Alerte clôturée avec succès."
-msgstr "Funding request added successfully!"
+msgstr "Alert closed successfully."
 
 #: page/templates/page/loss_alerts.html:126
-#, fuzzy
-#| msgid "Vous n’êtes pas autorisé à clôturer cette demande."
 msgid "Vous n’êtes pas autorisé à clôturer cette alerte."
-msgstr "You are not authorized to close this request."
-=======
->>>>>>> 624a508
+msgstr "You are not authorized to close this alert."
 
 #: templates/404.html:3 templates/404.html:9
 msgid "Page introuvable"
@@ -3548,12 +3153,7 @@ msgstr "Back to list"
 msgid ""
 "Impossible de contacter l'API Djomy. Seuls les enregistrements locaux sont "
 "affichés."
-<<<<<<< HEAD
 msgstr "Unable to reach the Djomy API. Only local records are displayed."
-=======
-msgstr ""
-"Unable to reach the Djomy API. Only local records are displayed."
->>>>>>> 624a508
 
 #: templates/djomy/liste_liens.html:161
 msgid "Liens de Paiement (API Djomy)"

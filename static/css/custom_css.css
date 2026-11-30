@@ -3805,18 +3805,24 @@ textarea:focus-visible {
 .upload-dropzone-action {
     display: inline-flex;
     align-items: center;
+    align-self: center;
     gap: 6px;
+    min-height: 38px;
     padding: 8px 12px;
     border-radius: 999px;
     background: #e8f1ff;
     color: #0f3d66;
     font-weight: 800;
     font-size: 0.82rem;
+    line-height: 1;
     white-space: nowrap;
 }
 
 .upload-dropzone-action i {
+    display: inline-flex;
+    align-items: center;
     font-size: 18px;
+    line-height: 1;
 }
 
 .upload-dropzone-action em {
@@ -3926,12 +3932,14 @@ textarea:focus-visible {
     }
 
     .upload-dropzone-head {
-        grid-template-columns: 40px minmax(0, 1fr);
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        gap: 8px;
     }
 
     .upload-dropzone-action {
-        grid-column: 1 / -1;
-        justify-self: start;
+        justify-self: end;
+        padding: 7px 9px;
+        font-size: 0.76rem;
     }
 
     .upload-preview-card {
